@@ -70,7 +70,8 @@ def month_page(date_str):
 
 def add_receipt(desc, date_str):
     pid = month_page(date_str)
-    notion('PATCH', f'/blocks/{pid}/children', {'children': [para(''), para(f'1 x {desc}'), para(''), para(''), para('')]})
+    r = notion('PATCH', f'/blocks/{pid}/children', {'children': [para(''), para(f'1 x {desc}'), para(''), para(''), para('')]})
+    return pid, r['results'][1]['id']
 
 
 def para(text, bold=False, link=None):
@@ -231,8 +232,10 @@ async def main():
             r = notion('POST', '/pages', {'parent': {'page_id': STOCK_PAGE},
                                           'properties': {'title': {'title': [{'text': {'content': name}}]}},
                                           'children': blocks})
-            add_receipt(desc, w['date'])
+            mp, rb = add_receipt(desc, w['date'])
             logged[w['id']] = {'page': name, 'notion': r.get('url', ''), 'lot': w['lot'], 'house': house,
+                               'house_slug': w['house_slug'], 'desc': desc, 'month_page': mp, 'receipt_block': rb,
+                               'invoice': 'waiting',
                                'date': w['date'], 'hammer': w['hammer'], 'logged': dt.date.today().isoformat()}
             json.dump(logged, open(LOG_F, 'w'), indent=1, ensure_ascii=False)
             print(f'Logged {name}: {title_of(desc)} (£{w["hammer"]}, {house})')

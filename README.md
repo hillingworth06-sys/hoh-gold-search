@@ -64,3 +64,8 @@ after the last #A number, with title, purity, weight, length, hammer, cost/retai
 house, lot link, photos, an Invoice line and SOLD FOR / TRACKING. `data/won_logged.json` stops
 duplicates. Needs repo secrets `ELA_EMAIL`, `ELA_PASSWORD`, `NOTION_TOKEN` (a Notion internal
 integration connected to the STOCK page).
+
+`invoices.py` runs straight after: it reads the HoH Gmail (secrets `GMAIL_ADDRESS`,
+`GMAIL_APP_PASSWORD`), finds the invoice for each won lot (auction house name + lot number,
+skipping delivery-only invoices), adds it under the item's line in Receipts & Expenses and sets
+the stock page's Cost to the invoice total.

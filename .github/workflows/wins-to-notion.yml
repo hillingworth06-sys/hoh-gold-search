@@ -33,6 +33,14 @@ jobs:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           TZ: Europe/London
         run: python wins.py
+      - name: Find invoices in Gmail and file them in Receipts & Expenses
+        if: always()
+        env:
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          TZ: Europe/London
+        run: python invoices.py
       - name: Save which lots are logged
         if: always()
         run: |
