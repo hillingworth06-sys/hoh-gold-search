@@ -1,0 +1,67 @@
+name: Daily refresh
+
+on:
+  schedule:
+    - cron: "0 6 * * *"   # 06:00 UTC every day (6am UK in winter, 7am in summer)
+  workflow_dispatch: {}    # lets you run it by hand from the Actions tab
+  push:
+    branches: [main]
+    paths: ["site/**"]     # redeploy the page straight away when the page is edited
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Run search
+        env:
+          MAX_HOURS: "5"
+          TZ: Europe/London
+        run: python scanner.py
+      - name: Save results
+        run: |
+          git config user.name "hoh-bot"
+          git config user.email "hoh-bot@users.noreply.github.com"
+          git add data
+          git commit -m "Daily refresh $(date -u +%F)" || echo "No changes"
+          git pull --rebase && git push
+
+  deploy:
+    needs: [refresh]
+    if: always() && (needs.refresh.result == 'success' || needs.refresh.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Build site
+        run: |
+          mkdir -p site/data
+          cp data/lots.json data/meta.json site/data/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
