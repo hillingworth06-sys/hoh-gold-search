@@ -1,4 +1,5 @@
-"""Log new Easy Live Auction wins into the Hatton of Hull Notion STOCK page.
+"""Log new Easy Live Auction wins into Notion: a STOCK page per item, plus a line in
+Receipts & Expenses (under the month) with blank space for the invoice.
 
 Needs these GitHub secrets: ELA_EMAIL, ELA_PASSWORD, NOTION_TOKEN.
 Each new win becomes a sub-page of STOCK named like "🪙#A010", in the same
@@ -14,6 +15,7 @@ BASE = 'https://www.easyliveauction.com'
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOG_F = os.path.join(HERE, 'data', 'won_logged.json')
 STOCK_PAGE = os.environ.get('NOTION_STOCK_PAGE', '39a966a1-d4cb-83ca-afef-01719d4f98ca')
+RECEIPTS_PAGE = os.environ.get('NOTION_RECEIPTS_PAGE', 'e4f966a1-d4cb-82d2-a4b7-81289a5c4da4')
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36'
 WON_PAGES = ['/my-won-lots/', '/my-won-lots/?type=L&bidtype=auto', '/my-won-lots/?type=T', '/my-won-lots/?type=L&bidtype=absentee']
 
@@ -41,6 +43,34 @@ def next_number():
         if not r.get('has_more'):
             return best + 1
         cursor = r['next_cursor']
+
+
+def children(page):
+    out, cursor = [], None
+    while True:
+        q = '?page_size=100' + (f'&start_cursor={cursor}' if cursor else '')
+        r = notion('GET', f'/blocks/{page}/children{q}')
+        out += r['results']
+        if not r.get('has_more'):
+            return out
+        cursor = r['next_cursor']
+
+
+def month_page(date_str):
+    """Find (or create) the month page under Receipts & Expenses, e.g. '🗓️November'."""
+    d = dt.datetime.strptime(date_str, '%d %b %Y') if date_str else dt.datetime.now()
+    name = d.strftime('%B') + ('' if d.year == 2026 else f' {d.year}')
+    for b in children(RECEIPTS_PAGE):
+        if b['type'] == 'child_page' and b['child_page']['title'].replace('🗓️', '').strip().lower() == name.lower():
+            return b['id']
+    r = notion('POST', '/pages', {'parent': {'page_id': RECEIPTS_PAGE},
+                                  'properties': {'title': {'title': [{'text': {'content': '🗓️' + name}}]}}})
+    return r['id']
+
+
+def add_receipt(desc, date_str):
+    pid = month_page(date_str)
+    notion('PATCH', f'/blocks/{pid}/children', {'children': [para(''), para(f'1 x {desc}'), para(''), para(''), para('')]})
 
 
 def para(text, bold=False, link=None):
@@ -193,15 +223,15 @@ async def main():
             blocks = [para(title_of(desc), bold=True), para(''),
                       para(f'Purity: {carat_of(desc)}'), para(f'Weight: {weight_of(desc)}g' if weight_of(desc) else 'Weight:'),
                       para(f'Length: {length_of(desc)}'), para(f'Hammer: £{w["hammer"]}'),
-                      para('Cost: (add total from invoice)'), para('Retail:'), para(''),
+                      para('Cost:'), para('Retail:'), para(''),
                       para(f'Bought: {house} – Lot {w["lot"]} – {w["date"]}'),
                       para('View lot on Easy Live Auction', link=w['url']),
                       para(f'Auction description: {desc}'), para(''), para('Pics:')] + [image(u) for u in imgs] + [
-                      para(''), para('Invoice: (upload final invoice screenshot here)'), para('Status: Invoice needed'),
                       para(''), para('SOLD FOR:'), para(''), para('TRACKING:')]
             r = notion('POST', '/pages', {'parent': {'page_id': STOCK_PAGE},
                                           'properties': {'title': {'title': [{'text': {'content': name}}]}},
                                           'children': blocks})
+            add_receipt(desc, w['date'])
             logged[w['id']] = {'page': name, 'notion': r.get('url', ''), 'lot': w['lot'], 'house': house,
                                'date': w['date'], 'hammer': w['hammer'], 'logged': dt.date.today().isoformat()}
             json.dump(logged, open(LOG_F, 'w'), indent=1, ensure_ascii=False)
