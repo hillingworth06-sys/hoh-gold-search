@@ -51,10 +51,10 @@ main{max-width:1280px;margin:0 auto;padding:20px;display:grid;grid-template-colu
 </style></head><body>
 <div class="brand"><div class="brand-in"><img src="hoh-logo.jpg" alt="Hatton of Hull" class="logo"><div class="se">Search Engine</div><nav class="nav"><a href="./">Chains &amp; Bracelets</a><a href="jewellery.html">Rings &amp; Earrings</a><a href="underpriced.html" aria-current="page">Underpriced</a><a href="listing.html">Listing Maker</a></nav></div></div>
 <header><h1>Underpriced lots</h1>
-<p class="sub">Upcoming gold lots where the price, with buyer's fees added, is still below what the gold alone is worth as scrap at today's gold price. Scrap value = weight × gold purity × today's price × the scrap payout you get. Only lots with a stated weight are included.</p></header>
+<p class="sub">Upcoming gold lots where the price, with buyer's fees added, is still below what the gold alone is worth as scrap at today's gold price. Scrap value = weight × today's spot price per gram for that carat, worked out the same way as the Hatton Jewellers spot gold page (spot per ounce ÷ 31.1035 × carat/24). Payout is 100% of spot by default; set it lower to match what your buyer pays (Hatton's own buy price is about 79.5%). Only lots with a stated weight are included.</p></header>
 <div class="set"><span class="gp" id="gp">Loading gold price…</span>
 <label>Buyer's fees on top <input type="number" id="fee" min="0" max="60" step="1" value="30">%</label>
-<label>Scrap payout <input type="number" id="pay" min="50" max="100" step="1" value="90">%</label>
+<label>Scrap payout <input type="number" id="pay" min="50" max="100" step="0.5" value="100">%</label>
 <label>Min profit £<input type="number" id="minp" min="0" step="5" value="20"></label>
 <label><input type="checkbox" id="stones"> Include stone-set pieces</label>
 <label><input type="checkbox" id="mixed" checked> Include mixed lots</label></div>
@@ -69,7 +69,7 @@ main{max-width:1280px;margin:0 auto;padding:20px;display:grid;grid-template-colu
 <p class="note" id="note">"Estimate below scrap" uses the auctioneer's top estimate, so the profit shown is the profit if it sells at the top of its estimate. "Bidding below scrap" uses the current or starting bid, which will usually rise before the end. "Max bid" is the most you can bid and still break even on scrap value. Weights with stones are gross, so stone-set pieces are valued at 60% of their weight in gold. Always check the lot page and the hallmark before bidding.</p>
 <script>
 const $=id=>document.getElementById(id);
-const PUR={'9ct':.375,'14ct':.585,'18ct':.75,'22ct':.916};
+PUR={'9ct':9/24,'14ct':14/24,'18ct':18/24,'22ct':22/24};
 const ST=/\b(stone|stones|pearls?|amethyst|diamonds?|garnets?|gem|gems|gemstone|beads?|sapphires?|rub(y|ies)|emeralds?|opals?|topaz|cz|zirconia|paste|crystals?|jade|coral|turquoise|onyx|agate|quartz|peridot|aquamarine|citrine|cameo|enamel|marcasite|set with|stone[- ]set|cabochon|tanzanite|tourmaline|moonstone|spinel|lapis|amber|shell)\b/i;
 const WATCH=/\b(watch|wristwatch|movement|pocket watch|wrist watch)\b/i;
 const MIX=/\b(together with|job lot|collection of|assorted|various|mixed|quantity of|selection of|plus a|along with|\d+\s?x\s)\b/i;
@@ -103,14 +103,14 @@ function draw(keep){if(!gold)return;if(!keep)shown=60;const L=list();$('count').
  $('g').innerHTML=L.length?L.slice(0,shown).map(card).join(''):'<div class="empty">No lots match right now. Try a lower minimum profit or include stone-set pieces.</div>';
  const m=$('more');m.hidden=L.length<=shown;m.textContent='Show more ('+(L.length-shown)+' left)'}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
-['sort','car','fee','pay','minp','stones','mixed'].forEach(id=>$(id).addEventListener('input',()=>{localStorage.setItem('up_'+id,$(id).type==='checkbox'?$(id).checked:$(id).value);draw()}));
-['fee','pay','minp','stones','mixed'].forEach(id=>{const v=localStorage.getItem('up_'+id);if(v!=null){if($(id).type==='checkbox')$(id).checked=v==='true';else $(id).value=v}});
+['sort','car','fee','pay','minp','stones','mixed'].forEach(id=>$(id).addEventListener('input',()=>{localStorage.setItem('up2_'+id,$(id).type==='checkbox'?$(id).checked:$(id).value);draw()}));
+['fee','pay','minp','stones','mixed'].forEach(id=>{const v=localStorage.getItem('up2_'+id);if(v!=null){if($(id).type==='checkbox')$(id).checked=v==='true';else $(id).value=v}});
 $('more').onclick=()=>{shown+=60;draw(true)};
-async function getGold(){try{const r=await fetch('https://api.gold-api.com/price/XAU/GBP',{cache:'no-store'});const j=await r.json();if(j.price>0){goldSrc='live';return {g:j.price/31.1035,t:j.updatedAt}}}catch(e){}
- try{const r=await fetch('data/gold.json',{cache:'no-store'});const j=await r.json();goldSrc='this morning';return {g:j.gbp_per_g,t:j.updated}}catch(e){}return null}
+async function getGold(){try{const r=await fetch('https://api.gold-api.com/price/XAU/GBP',{cache:'no-store'});const j=await r.json();if(j.price>0){goldSrc='live spot, Hatton method';return {g:j.price/31.1035,t:j.updatedAt}}}catch(e){}
+ try{const r=await fetch('data/gold.json',{cache:'no-store'});const j=await r.json();goldSrc='spot this morning';return {g:j.gbp_per_g,t:j.updated}}catch(e){}return null}
 (async()=>{const [gp,a,b]=await Promise.all([getGold(),fetch('data/lots.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>[]),fetch('data/jewellery.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>[])]);
  if(!gp){$('gp').textContent='Gold price unavailable, try again shortly';$('g').innerHTML='<div class="empty">Could not load the gold price.</div>';return}
- gold=gp.g;$('gp').innerHTML='Gold '+gbp(gold*31.1035)+'/oz · 9ct '+'£'+(gold*.375).toFixed(2)+'/g <small>('+goldSrc+')</small>';
+ gold=gp.g;$('gp').innerHTML='Gold '+gbp(gold*31.1035)+'/oz · 9ct '+'£'+(gold*9/24).toFixed(2)+'/g <small>('+goldSrc+')</small>';
  const J=Array.isArray(b)?b:(b.lots||[]);
  D=[...a.map(x=>norm(x,'chain')),...J.map(x=>norm(x,'jew'))].filter(d=>d.w>0&&!WATCH.test(d.desc)&&(!d.sd||d.sd>=today));
  const seen=new Set();D=D.filter(d=>{const k=d.url;if(seen.has(k))return false;seen.add(k);return true});draw()})();

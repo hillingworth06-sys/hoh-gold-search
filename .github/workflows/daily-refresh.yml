@@ -92,7 +92,7 @@ jobs:
           mkdir -p site/data
           cp data/lots.json data/meta.json site/data/
           for f in jewellery.json jmeta.json ebay_demand.json; do [ -f data/$f ] && cp data/$f site/data/ || true; done
-          python3 -c "import json,urllib.request,datetime;j=json.load(urllib.request.urlopen('https://api.gold-api.com/price/XAU/GBP',timeout=30));json.dump({'gbp_per_oz':j['price'],'gbp_per_g':j['price']/31.1035,'updated':j.get('updatedAt') or datetime.datetime.utcnow().isoformat()},open('site/data/gold.json','w'))" || echo "gold price fetch failed"
+          python3 gold.py || echo "gold price fetch failed"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

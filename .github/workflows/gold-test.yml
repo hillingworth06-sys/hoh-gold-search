@@ -1,9 +1,0 @@
-name: gold test
-on: workflow_dispatch
-jobs:
-  t:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: python3 gold.py
-      - run: curl -s -o /tmp/h.html -w "%{http_code}\n" -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" https://www.hatton-jewellers.com/spot-gold; grep -c "Spot Gold Price" /tmp/h.html || true

@@ -105,7 +105,7 @@ textarea{resize:vertical;min-height:72px}
 <div class="toast" id="toast"></div>
 <script type="module">
 const $=id=>document.getElementById(id);
-const PUR={'9ct':.375,'14ct':.585,'18ct':.75,'22ct':.916};
+PUR={'9ct':9/24,'14ct':14/24,'18ct':18/24,'22ct':22/24};
 const STY={Chain:['Belcher','Curb','Cuban','Figaro','Rope','Box','Byzantine','Herringbone','Prince of Wales','Franco','Snake','Anchor','Trace','Singapore','Albert','Fancy link','Twist'],Necklace:['Belcher','Curb','Rope','Herringbone','Box','Snake','Fancy link'],Bracelet:['Curb','Cuban','Belcher','Figaro','Rope','Byzantine','Gate','Charm','Albert','Fancy link','Tennis','Identity','Herringbone'],Bangle:['Hinged','Solid','Torque','Engraved','Cuff'],Ring:['Signet','Sovereign','Band','Wedding band','Gypsy','Solitaire','Cluster','Eternity','Half eternity','Trilogy','Dress','Keeper','Nugget'],Earrings:['Hoop','Creole','Huggie','Stud','Drop','Cluster'],Pendant:['Sovereign','Coin','Cross','Locket','Heart','Initial','St Christopher']};
 let gold=null,gsrc='',E={};
 const gbp=n=>'£'+Math.round(n).toLocaleString('en-GB');
@@ -164,7 +164,7 @@ function ebayKey(){const it=v('item'),st=v('style').toLowerCase(),men=v('who')==
  if(it!=='Ring')return null;if(men)return st.includes('sovereign')?'m_sovereign':st.includes('gypsy')?'m_gypsy':st.includes('signet')?'m_signet':st.includes('nugget')?'m_nugget':/diamond/i.test(v('stones'))?'m_diamond':st.includes('band')?'m_band':'m_plain';
  return st.includes('solitaire')?'w_solitaire':st.includes('half')?'w_halfhoop':st.includes('eternity')?'w_eternity':st.includes('trilogy')?'w_trilogy':st.includes('cluster')?'w_cluster':st.includes('signet')?'w_signet':st.includes('band')?'w_band':/diamond/i.test(v('stones'))?'w_diamond':stone?'w_gem':'w_plain'}
 function price(){const w=parseFloat(v('w'));const P=[];if(gold&&w){const stone=v('stones')&&!/none/i.test(v('stones'));const melt=w*(stone?.6:1)*PUR[v('carat')]*gold;
- P.push(['Melt value of the gold'+(stone?' (60% of weight, stones)':''),gbp(melt)]);P.push(['Scrap payout (about 90%)',gbp(melt*.9)]);P.push(['Lowest sensible price (melt + 10%)',`<span class="big">${gbp(melt*1.1)}</span>`])}
+ P.push(['Scrap value at Hatton spot'+(stone?' (60% of weight, stones)':''),gbp(melt)]);P.push(['Hatton buy price (about 79.5% of spot)',gbp(melt*.795)]);P.push(['Lowest sensible price (melt + 10%)',`<span class="big">${gbp(melt*1.1)}</span>`])}
  else P.push(['Add the weight to see the gold value','']);
  const k=ebayKey(),r=k&&E.rows&&(E.rows[k+'|'+v('carat')]||E.rows[k+'|gold']);if(r&&r.avg)P.push(['eBay average sold, this type (12 months)',gbp(r.avg)+' · '+Number(r.sold).toLocaleString('en-GB')+' sold']);
  const q=encodeURIComponent(`${v('carat')} gold ${v('style')} ${v('item').toLowerCase()}`.replace(/\s+/g,' '));
@@ -213,9 +213,9 @@ $('saveall').onclick=async()=>{const fs=shots.map(s=>new File([s.view==='orig'||
  for(const s of shots){s.el.querySelector('[data-a=d]').click();await new Promise(r=>setTimeout(r,400))}};
 
 /* ---------- data ---------- */
-(async()=>{try{const r=await fetch('https://api.gold-api.com/price/XAU/GBP',{cache:'no-store'});const j=await r.json();if(j.price>0){gold=j.price/31.1035;gsrc='live gold price'}}catch(e){}
- if(!gold){try{const j=await fetch('data/gold.json',{cache:'no-store'}).then(r=>r.json());gold=j.gbp_per_g;gsrc="this morning's gold price"}catch(e){}}
- if(gold)$('gsrc').textContent=gsrc+' · £'+(gold*.375).toFixed(2)+'/g for 9ct';
+(async()=>{try{const r=await fetch('https://api.gold-api.com/price/XAU/GBP',{cache:'no-store'});const j=await r.json();if(j.price>0){gold=j.price/31.1035;gsrc='live spot, Hatton method'}}catch(e){}
+ if(!gold){try{const j=await fetch('data/gold.json',{cache:'no-store'}).then(r=>r.json());gold=j.gbp_per_g;gsrc="spot this morning"}catch(e){}}
+ if(gold)$('gsrc').textContent=gsrc+' · £'+(gold*9/24).toFixed(2)+'/g for 9ct';
  try{E=await fetch('data/ebay_demand.json',{cache:'no-store'}).then(r=>r.json())}catch(e){}render()})();
 styles();render();drawD();
 </script></body></html>

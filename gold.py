@@ -4,7 +4,7 @@ import json, os, re, sys, html, datetime as dt
 import urllib.request
 
 URL = 'https://www.hatton-jewellers.com/spot-gold'
-PUR = {'9ct': .375, '14ct': .585, '18ct': .75, '22ct': .916, '24ct': .999}
+PUR = {'9ct': 9/24, '14ct': 14/24, '18ct': 18/24, '22ct': 22/24, '24ct': 1.0}  # Hatton's method: spot/oz / 31.1035 x carat/24
 
 
 def get(u):
@@ -34,7 +34,7 @@ def hatton():
 def market():
     j = json.loads(get('https://api.gold-api.com/price/XAU/GBP'))
     g = j['price'] / 31.1035
-    return dict(source='market price (Hatton page unavailable)', url='', oz=j['price'], updated=j.get('updatedAt', ''),
+    return dict(source='live spot, Hatton method', url='', oz=j['price'], updated=j.get('updatedAt', ''),
                 spot={c: round(g * p, 2) for c, p in PUR.items()}, pay={})
 
 
@@ -44,7 +44,7 @@ def main():
     except Exception as e:
         print('Hatton spot page failed:', e)
         d = market()
-    d['gbp_per_g'] = d['spot']['24ct'] / .999
+    d['gbp_per_g'] = d['spot']['24ct']
     d['fetched'] = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     for p in ['data/gold.json', 'site/data/gold.json']:
         if os.path.isdir(os.path.dirname(p)):
