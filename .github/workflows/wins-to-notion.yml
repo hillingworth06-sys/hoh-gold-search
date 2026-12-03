@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: wins
@@ -41,11 +41,3 @@ jobs:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           TZ: Europe/London
         run: python invoices.py
-      - name: Save which lots are logged
-        if: always()
-        run: |
-          git config user.name "hoh-bot"
-          git config user.email "hoh-bot@users.noreply.github.com"
-          git add data/won_logged.json
-          git commit -m "Logged wins $(date -u +%F)" || echo "No changes"
-          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep 10; done

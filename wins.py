@@ -4,7 +4,7 @@ Receipts & Expenses (under the month) with blank space for the invoice.
 Needs these GitHub secrets: ELA_EMAIL, ELA_PASSWORD, NOTION_TOKEN.
 Each new win becomes a sub-page of STOCK named like "🪙#A010", in the same
 layout as the existing stock items. Already-logged lots are kept in
-data/won_logged.json so nothing is ever added twice.
+a private Notion page (HoH engine log) so nothing is ever added twice.
 """
 import asyncio, json, os, re, sys, html, datetime as dt
 import urllib.request
@@ -170,7 +170,8 @@ async def main():
         if not os.environ.get(k):
             print(f'Missing secret {k} - add it in GitHub > Settings > Secrets and variables > Actions')
             sys.exit(1)
-    logged = json.load(open(LOG_F)) if os.path.exists(LOG_F) else {}
+    import logstore
+    logged = logstore.load()
     from playwright.async_api import async_playwright
     async with async_playwright() as pw:
         br = await pw.chromium.launch(headless=True, args=['--disable-blink-features=AutomationControlled', '--no-sandbox'])
@@ -237,7 +238,7 @@ async def main():
                                'house_slug': w['house_slug'], 'desc': desc, 'month_page': mp, 'receipt_block': rb,
                                'invoice': 'waiting',
                                'date': w['date'], 'hammer': w['hammer'], 'logged': dt.date.today().isoformat()}
-            json.dump(logged, open(LOG_F, 'w'), indent=1, ensure_ascii=False)
+            logstore.save(logged)
             print(f'Logged {name}: {title_of(desc)} (£{w["hammer"]}, {house})')
             num += 1
         await br.close()

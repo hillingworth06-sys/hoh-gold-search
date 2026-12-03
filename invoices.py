@@ -1,6 +1,6 @@
 """Find auction invoices in the HoH Gmail and file them in Notion.
 
-For every won lot in data/won_logged.json that still needs an invoice, this looks
+For every won lot in the private Notion log that still needs an invoice, this looks
 through recent Gmail messages (IMAP, app password) for an invoice from that auction
 house that mentions the lot number. When found, the invoice (PDF/image attachment,
 or a picture of the email itself) is added under the item's line in
@@ -198,7 +198,8 @@ def main():
         if not os.environ.get(k):
             print(f'Missing secret {k}; skipping invoice search')
             return
-    logged = json.load(open(LOG_F))
+    import logstore
+    logged = logstore.load()
     todo = {i: w for i, w in logged.items() if w.get('invoice') not in ('done', 'n/a')}
     if not todo:
         print('All won lots already have invoices')
@@ -230,7 +231,7 @@ def main():
         w['invoice'] = 'done'
         w['invoice_from'] = mail['subj'][:120]
         w['invoice_total'] = m['total']
-        json.dump(logged, open(LOG_F, 'w'), indent=1, ensure_ascii=False)
+        logstore.save(logged)
 
 
 if __name__ == '__main__':
