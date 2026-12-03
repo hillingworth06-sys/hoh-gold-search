@@ -39,6 +39,16 @@ async def run():
         # 1. drop ended lots (sale date before today; undated lots expire after 10 days)
         cutoff = (now.date() - dt.timedelta(days=10)).isoformat()
         keep = [l for l in old if (l.get('sd') and l['sd'] >= today) or (not l.get('sd') and l.get('added', '') >= cutoff)]
+        # undated lots: open the lot page and drop any that now show a hammer price
+        und = [l for l in keep if not l.get('sd')]
+        S.set_stage('Checking undated lots', len(und))
+
+        async def chk(l):
+            t = await S.fetch(l['url'])
+            if t and S.ended(S.parse_detail(t), now):
+                l['_gone'] = 1
+        await asyncio.gather(*[S.tick(chk(l)) for l in und])
+        keep = [l for l in keep if not l.get('_gone')]
         for l in keep:
             l.pop('isNew', None)
         removed = len(old) - len(keep)
@@ -96,7 +106,7 @@ async def run():
             if not r or S.ended(d, now):
                 continue
             sd, when = S.sell_info(c['info'], d, now.date())
-            if sd and sd < today:
+            if (sd and sd < today) or 'Hammer' in c['info']:
                 continue
             m = re.search(r'(Current Bid|Starting Bid):\s*([^|]+)', c['info'])
             bid = (m.group(1) + ': ' + m.group(2).strip()) if m else ''

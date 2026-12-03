@@ -152,7 +152,8 @@ def parse_detail(t):
         desc = clean(d.group(1)) if d else ''
     cat = re.search(r'href="(/catalogue/[0-9a-f]{32}/[0-9a-f]+/[^"/?]+/)"', t)
     est = re.search(r'Estimate\s*(?:&pound;|£)\s*[\d,]+\s*-\s*(?:&pound;|£)\s*[\d,]+', t)
-    return dict(desc=desc, title=v.get('atc_title', ''), start=v.get('atc_date_start', ''), end=v.get('atc_date_end', ''),
+    sold = bool(re.search(r'<strong>\s*(?:Hammer|Unsold|Not Sold|Passed|Withdrawn|Sold)\s*</strong>', t, re.I))
+    return dict(sold=sold, desc=desc, title=v.get('atc_title', ''), start=v.get('atc_date_start', ''), end=v.get('atc_date_end', ''),
                 loc=v.get('atc_location', ''), cat=cat.group(1) if cat else '', est=clean(est.group(0)) if est else '')
 
 
@@ -184,6 +185,8 @@ def sell_info(info, det, today):
 
 
 def ended(det, now):
+    if det.get('sold'):
+        return True  # lot page shows a hammer price / unsold: the sale is over
     e = det.get('end') or ''
     try:
         return dt.datetime.fromisoformat(e) < now
@@ -231,7 +234,7 @@ async def run_refresh():
         for l, full in zip(lots, fulls):
             d = det.get(full) if full else None
             past = bool(l.get('sd')) and l['sd'] < today.isoformat()
-            if d and d.get('end'):
+            if d and (d.get('sold') or d.get('end')):
                 gone = ended(d, now)
             else:
                 # lot page missing or no longer shows an end date (sale finished) -> use the sale date
@@ -344,7 +347,7 @@ async def run_refresh():
         for i, (cat, w, note) in hits.items():
             c, d = cards[i], det[i]
             sd, when = sell_info(c['info'], d, today)
-            if sd and sd < today.isoformat():
+            if (sd and sd < today.isoformat()) or 'Hammer' in c['info']:
                 continue
             m = re.search(r'(Current Bid|Starting Bid):\s*([^|]+)', c['info'])
             bid = (m.group(1) + ': ' + m.group(2).strip()) if m else ''
