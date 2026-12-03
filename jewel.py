@@ -28,7 +28,7 @@ WIDTH = re.compile(r'(\d{1,2}(?:\.\d)?)\s?mm\b(?:\s*(?:wide|width|band))?', re.I
 GEM = re.compile(r'\d\.\d+\s?(?:ct|carat)s?\b|diamond|sapphire|ruby|emerald|opal|amethyst|garnet|topaz|aquamarine|peridot|citrine|tanzanite|tourmaline|morganite|onyx|jade|pearl|cz\b|cubic zirconia|zircon|moissanite|\bstones?\b|gem|paste|spinel|turquoise|coral|moonstone|lapis|bloodstone', re.I)
 
 # design words that point to a men's ring / a women's ring when no "gents"/"ladies" wording is given
-KEEPBUCK = re.compile(r'\bkeeper\b|\bbuckle\b|\bbelt ring\b|\bstrap ring\b', re.I)
+KEEPBUCK = re.compile(r'\bkeepers?\b|\bbuckles?\b|\bbelt ring\b|\bstrap ring\b', re.I)
 MENDESIGN = re.compile(r"sovereign|\bgypsy\b|\bgipsy\b|\bnugget\b|krugerrand|\bsignet\b|\bkeeper\b|\bbuckle\b|basket[- ]?weave|\bbark\b|\bcurb\b|\bbelcher\b|\bcuban\b|\brope\b|\bchunky\b|\bheavy\b|\bsubstantial\b|\bonyx\b|tiger'?s?[- ]eye|bloodstone|\blion\b|horse ?shoe|\bdice\b|\bskull\b|masonic|boxing glove|\bpanther\b|\beagle\b|\bhorse\b|\bdollar\b|st\.? christopher|\binitial\b|\bmonogram|\bseal\b|intaglio|flush[- ]set|\bstarburst\b|\btable\b|\bpanel\b|\bsquare[- ]top|\bwide band\b|\bbarrel\b|\bbark[- ]effect|\bsolid gold band\b", re.I)
 WOMENDESIGN = re.compile(r"cluster|trilogy|three[- ]stone|3[- ]stone|five[- ]stone|5[- ]stone|seven[- ]stone|eternity|solitaire|single[- ]stone|half[- ]hoop|crossover|cross[- ]over|\bhalo\b|daisy|flower|floral|\bpetal|\bbow\b|\bheart|cocktail|\bdress ring|cameo|filigree|\bvine\b|\bleaf\b|\bbutterfly|\bstacking|\bstacker|\bmarquise|navette|\bboat\b|\btwist|\bwishbone|\bpromise\b|\bbridal|\bengagement|\bpearl|\bopal|\billusion|\bpav[eé]\b|\btiara|\bcrown\b|\bkeeper set|\bpuzzle|lovers?'? knot|\bmourning|\bdainty|\bdelicate|\bpetite", re.I)
 STRONGMEN = re.compile(r"sovereign|\\bgypsy\\b|\\bgipsy\\b|\\bnugget\\b|krugerrand|\\bsignet\\b|\\bonyx\\b|tiger'?s?[- ]eye|masonic|\\blion\\b|horse ?shoe|boxing glove|\\bpanther\\b|\\bdollar\\b|\\binitial\\b", re.I)
@@ -193,6 +193,8 @@ def ring_type(t, g):
         return 'm_plain'
     if r(r'signet|seal|intaglio'):
         return 'w_signet'
+    if KEEPBUCK.search(t) and not gem:
+        return 'w_plain'
     if r(r'eternity'):
         return 'w_eternity'
     if r(r'solitaire|single[- ]stone'):
