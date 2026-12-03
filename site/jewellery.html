@@ -56,17 +56,18 @@ footer{max-width:1280px;margin:0 auto;padding:10px 20px 40px;color:var(--mute);f
 .nav{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
 .nav a{color:#d4a85c;text-decoration:none;border:1px solid #5a4723;border-radius:999px;padding:7px 16px;font-weight:600;font-size:14px}
 .nav a[aria-current=page]{background:#d4a85c;color:#131210;border-color:#d4a85c}
-.rk{position:absolute;left:10px;top:10px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#fff;font-weight:700;border-radius:999px;padding:5px 11px;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.rk{max-width:calc(100% - 90px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:absolute;left:10px;top:10px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#fff;font-weight:700;border-radius:999px;padding:5px 11px;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .eb{font-size:12.5px;background:#eef3ea;border-radius:6px;padding:5px 8px;color:#2d4a2a}
 .eb b{color:#1f3a1c}
 .tl{font-size:12.5px;font-weight:600;color:var(--gold)}
 .more{display:block;margin:4px auto 30px;font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 22px;background:var(--ink);color:#fff;cursor:pointer}
 .more[hidden]{display:none}
 .tip{max-width:1280px;margin:0 auto;padding:0 20px 8px;color:var(--mute);font-size:13.5px}
+#league{max-width:1200px;margin:0 auto;padding:6px 16px 0}#league b{display:block;font-size:14px;margin-bottom:6px}.lg{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}.lgi{flex:0 0 auto;text-align:left;border:1px solid #d9c9a0;background:#fff;border-radius:12px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer;display:flex;flex-direction:column}.lgi.on{background:#fbf3dc;border-color:#b8902f}.lgr{font-weight:700;color:#9a7416}.lgi small{color:#666;font-size:12px}
 </style></head><body>
 <div class="brand"><div class="brand-in"><img src="hoh-logo.jpg" alt="Hatton of Hull" class="logo"><div class="se">Search Engine</div><nav class="nav"><a href="./">Chains &amp; Bracelets</a><a href="jewellery.html" aria-current="page">Rings &amp; Earrings</a></nav></div></div>
 <header><h1>Gold rings &amp; earrings, ranked by eBay demand</h1>
-<p class="sub">Upcoming gold-only lots on Easy Live Auction (no plated, silver or mixed job lots). Each piece is matched to a type, such as a 9ct signet ring or 18ct hoop earrings, and ranked by how many of that type sold on eBay UK. Number 1 is the type that sells the most. Rings are split into men's and women's using the description, the ring size and the weight.</p></header>
+<p class="sub">Upcoming gold-only lots on Easy Live Auction (no plated, silver or mixed job lots). Each piece is matched to a type, such as a 9ct signet ring or 18ct hoop earrings, and each type is ranked by how many sold on eBay UK in the last year. Number 1 is the type of piece that sells the most, so every lot of that type carries the same number. Rings are split into men's and women's using the description, the ring size and the weight.</p></header>
 <div class="rf"><span class="rinfo" id="rinfo">Loading the latest list…</span></div>
 <div class="bar"><div class="bar-in">
 <button class="tab" data-f="women" aria-pressed="true">Women's rings <span class="n" id="n-women"></span></button>
@@ -78,6 +79,7 @@ footer{max-width:1280px;margin:0 auto;padding:10px 20px 40px;color:var(--mute);f
 <input type="search" id="q" placeholder="Filter e.g. sapphire, size T, Cartier">
 <span class="count" id="count"></span></div></div>
 <p class="tip" id="tip"></p>
+<div id="league"></div>
 <main id="grid"></main>
 <button class="more" id="more" hidden>Show more</button>
 <footer id="foot">The lot list updates every morning: lots that have ended are removed and new ones are added. eBay figures are for the same type and carat, not the exact piece, so always check the lot page for condition, weight and buyer's premium.</footer>
@@ -101,23 +103,32 @@ function score(d){const x=dem(d);return x&&x.sold!=null?x.sold:-1}
 function ebq(d){const x=dem(d);return x&&x.q?x.q:(d.carat!=='gold'?d.carat+' ':'')+'gold '+TL[d.type]}
 function ebayLine(d){const x=dem(d);if(!x||x.sold==null)return 'eBay figures not loaded yet';
 return '<b>'+num(x.sold)+' sold</b> on eBay '+esc(E.period||'')+(x.avg?' · avg <b>£'+num(Math.round(x.avg))+'</b>':'')+(x.str?' · '+esc(x.str)+' sell-through':'')}
-function ranks(){rankOf={};['women','men','earrings'].forEach(t=>{const L=D.filter(d=>tab(d)===t).sort((a,b)=>score(b)-score(a)||(a.sd||'9').localeCompare(b.sd||'9'));L.forEach((d,i)=>rankOf[d.id]=i+1);const n=document.getElementById('n-'+t);if(n)n.textContent=L.length})}
+function typeSold(t){const r=E.rows||{};let sum=0,any=false;for(const k in r){if(k.startsWith(t+'|')&&!k.endsWith('|gold')&&r[k].sold!=null){sum+=r[k].sold;any=true}}
+if(!any){const x=r[t+'|gold'];if(x&&x.sold!=null)return x.sold}return any?sum:-1}
+let leagues={};
+function ranks(){rankOf={};leagues={};['women','men','earrings'].forEach(t=>{const L=D.filter(d=>tab(d)===t);const ks=[...new Set(L.map(d=>d.type))];
+const keys=Object.keys(TL).filter(k=>(t==='women'?k.startsWith('w_'):t==='men'?k.startsWith('m_'):k.startsWith('e_')));
+keys.sort((a,b)=>typeSold(b)-typeSold(a));const tr={};keys.forEach((k,i)=>tr[k]=i+1);
+leagues[t]=keys.map(k=>({k,rank:tr[k],sold:typeSold(k),lots:L.filter(d=>d.type===k).length}));
+L.forEach(d=>rankOf[d.id]=tr[d.type]||99);const n=document.getElementById('n-'+t);if(n)n.textContent=L.length})}
+function league(){const el=document.getElementById('league');const L=(leagues[f]||[]);
+el.innerHTML='<b>Type ranking on eBay (last 12 months)</b><div class="lg">'+L.map(x=>'<button class="lgi'+(document.getElementById('typ').value===x.k?' on':'')+'" data-k="'+x.k+'"><span class="lgr">#'+x.rank+'</span> '+esc(TL[x.k])+'<small>'+(x.sold>=0?num(x.sold)+' sold':'no data')+' · '+x.lots+' lot'+(x.lots===1?'':'s')+'</small></button>').join('')+'</div>'}
 function types(){const s=document.getElementById('typ'),v=s.value;const ks=[...new Set(D.filter(d=>tab(d)===f).map(d=>d.type))].sort((a,b)=>TL[a].localeCompare(TL[b]));
 s.innerHTML='<option value="">All types</option>'+ks.map(k=>'<option value="'+k+'">'+esc(TL[k])+'</option>').join('');s.value=ks.includes(v)?v:''}
 function list(){const q=document.getElementById('q').value.toLowerCase(),s=document.getElementById('sort').value,c=document.getElementById('car').value,ty=document.getElementById('typ').value;
 let L=D.filter(d=>tab(d)===f&&(!c||d.carat===c)&&(!ty||d.type===ty)&&(!q||(d.desc+' '+d.house+' '+d.sale+' '+TL[d.type]).toLowerCase().includes(q)));
-L.sort((a,b)=>s==='r'?rankOf[a.id]-rankOf[b.id]:((a.sd||'9').localeCompare(b.sd||'9')||rankOf[a.id]-rankOf[b.id]));return L}
+L.sort((a,b)=>s==='r'?(rankOf[a.id]-rankOf[b.id]||score(b)-score(a)||(a.sd||'9').localeCompare(b.sd||'9')):((a.sd||'9').localeCompare(b.sd||'9')||rankOf[a.id]-rankOf[b.id]));return L}
 function card(d){const gl=d.kind==='ring'?(d.gsure?'':' · '+(d.gender==='men'?"men's":"women's")+' (guessed)'):'';
 return `<div class="card${seen.has(d.id)?' seen':''}" role="button" tabindex="0" data-id="${d.id}">
-<div class="ph"><img loading="lazy" src="${esc(d.img)}" data-big="${esc(d.big)}" alt="${esc(d.desc.slice(0,80))}" onerror="this.onerror=null;this.src=this.dataset.big"><span class="rk">#${rankOf[d.id]}</span><span class="ty">${esc(d.carat)}</span>${seen.has(d.id)?'<span class="sv">Viewed</span>':''}${d.isNew?'<span class="nw">New</span>':''}</div>
+<div class="ph"><img loading="lazy" src="${esc(d.img)}" data-big="${esc(d.big)}" alt="${esc(d.desc.slice(0,80))}" onerror="this.onerror=null;this.src=this.dataset.big"><span class="rk" title="Type rank on eBay">#${rankOf[d.id]}</span><span class="ty">${esc(d.carat)}</span>${seen.has(d.id)?'<span class="sv">Viewed</span>':''}${d.isNew?'<span class="nw">New</span>':''}</div>
 <div class="bd"><span class="tl">${esc(TL[d.type])}${d.size?' · size '+esc(d.size):''}${d.w?' · '+d.w+'g':''}${gl}</span><span class="eb">${ebayLine(d)}</span><p class="desc">${esc(d.desc)}</p>
 <div class="meta"><b>${esc(d.house)}</b> · ${esc(d.lot)}<br>${esc(d.when)}${d.est?' · '+esc(d.est):''}${d.bid?'<br>'+esc(d.bid):''}</div>
 <span class="open">View details →</span></div></div>`}
-function draw(keep){if(!keep)shown=90;const L=list();document.getElementById('count').textContent=L.length+' lots';
+function draw(keep){if(!keep)shown=90;league();const L=list();document.getElementById('count').textContent=L.length+' lots';
 g.innerHTML=L.slice(0,shown).map(card).join('');const m=document.getElementById('more');m.hidden=L.length<=shown;m.textContent='Show more ('+(L.length-shown)+' left)'}
 document.getElementById('more').onclick=()=>{shown+=90;draw(true)};
 function show(id){const d=D.find(x=>x.id===id);if(!d)return;seen.add(id);const im=M.querySelector('.mimg');im.onerror=null;im.src=d.img;
-M.querySelector('.mw').textContent='#'+rankOf[d.id]+' · '+d.carat+' '+TL[d.type]+(d.kind==='ring'?' · '+(d.gender==='men'?"Men's":"Women's")+(d.gsure?'':' (guessed)'):'');
+M.querySelector('.mw').textContent='Type rank #'+rankOf[d.id]+' · '+d.carat+' '+TL[d.type]+(d.kind==='ring'?' · '+(d.gender==='men'?"Men's":"Women's")+(d.gsure?'':' (guessed)'):'');
 M.querySelector('.me').innerHTML=ebayLine(d);M.querySelector('.md').textContent=d.desc;const n=M.querySelector('.mn');n.textContent='';n.hidden=true;
 M.querySelector('.mm').innerHTML='<b>'+esc(d.house)+'</b> · '+esc(d.lot)+'<br>'+esc(d.sale)+'<br>'+esc(d.when)+(d.est?' · '+esc(d.est):'')+(d.bid?'<br>'+esc(d.bid):'');
 M.querySelector('.mgo').href=d.url;M.querySelector('.murl').value=d.url;M.querySelector('.mcp').textContent='Copy link';
@@ -136,6 +147,7 @@ function fmt(iso){if(!iso)return '';return new Date(iso).toLocaleString('en-GB',
 D=a.ok?await a.json():[];const m=b.ok?await b.json():{};E=c.ok?await c.json():{rows:{}};
 const t=new Date().toISOString().slice(0,10);D=D.filter(d=>!d.sd||d.sd>=t);ranks();types();draw();
 ri.textContent=(D.length?'Lots update automatically every morning'+(m.last_refresh?' · last updated '+fmt(m.last_refresh):''):'The first scan is running. Lots will appear here once it finishes.');
-document.getElementById('tip').textContent=E.updated?'eBay comparison: '+(E.source||'eBay UK sold listings')+', collected '+fmt(E.updated)+'. Ties share the same type, and are then ordered by soonest to sell.':'eBay sold figures have not been collected yet, so ranks are provisional.'}
+document.getElementById('league').onclick=e=>{const b=e.target.closest('.lgi');if(!b)return;const t=document.getElementById('typ');t.value=t.value===b.dataset.k?'':b.dataset.k;draw()};
+document.getElementById('tip').textContent=E.updated?'eBay comparison: '+(E.source||'eBay UK sold listings')+', collected '+fmt(E.updated)+'. Rank is per type of piece (not per lot): #1 is the type that sold most. Lots of the same type share its number, then are ordered by carat demand and soonest to sell.':'eBay sold figures have not been collected yet, so ranks are provisional.'}
 catch(e){ri.textContent='Could not load the list. Please try again shortly.'}})();
 </script></body></html>
