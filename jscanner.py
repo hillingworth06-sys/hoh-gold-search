@@ -16,7 +16,7 @@ J_F = os.path.join(DATA, 'jewellery.json')
 JDET_F = os.path.join(DATA, 'jdetails.json')
 JMETA_F = os.path.join(DATA, 'jmeta.json')
 
-TERMS = """gold ring|9ct ring|9ct gold ring|18ct ring|18ct gold ring|14ct ring|14ct gold ring|22ct ring|22ct gold ring|gold earrings|9ct earrings|18ct earrings|14ct earrings|gold hoop earrings|hoop earrings|creole earrings|gold studs|stud earrings|diamond earrings|drop earrings|huggie|sleeper earrings|gold signet|signet ring|sovereign ring|gypsy ring|gents ring|gents gold ring|mens ring|gents signet|wedding band|wedding ring|gold band|22ct wedding|keeper ring|eternity ring|half eternity|solitaire ring|diamond solitaire|three stone ring|trilogy ring|five stone ring|half hoop ring|cluster ring|diamond ring|sapphire ring|ruby ring|emerald ring|dress ring|gem set ring|opal ring|white gold ring|rose gold ring|yellow gold ring|nugget ring|ladies ring|ladies gold ring|375 ring|750 ring|hallmarked ring|gold earring|white gold earrings|diamond stud""".split('|')
+TERMS = """gold ring|9ct ring|9ct gold ring|18ct ring|18ct gold ring|14ct ring|14ct gold ring|22ct ring|22ct gold ring|gold earrings|9ct earrings|18ct earrings|14ct earrings|gold hoop earrings|hoop earrings|creole earrings|gold studs|stud earrings|diamond earrings|drop earrings|huggie|sleeper earrings|gold signet|signet ring|sovereign ring|gypsy ring|gents ring|gents gold ring|mens ring|gents signet|wedding band|wedding ring|gold band|22ct wedding|keeper ring|eternity ring|half eternity|solitaire ring|diamond solitaire|three stone ring|trilogy ring|five stone ring|half hoop ring|cluster ring|diamond ring|sapphire ring|ruby ring|emerald ring|dress ring|gem set ring|opal ring|white gold ring|rose gold ring|yellow gold ring|nugget ring|ladies ring|ladies gold ring|375 ring|750 ring|hallmarked ring|gold earring|white gold earrings|diamond stud|buckle ring|gold buckle ring|9ct keeper ring|keeper|gents signet ring|mens signet ring|gents diamond ring|mens diamond ring|gents gold band|mens wedding band|gents wedding band|heavy gold ring|heavy signet|chunky gold ring|large gold ring|onyx ring|onyx signet|tigers eye ring|bloodstone ring|lapis ring|horseshoe ring|lion ring|lions head ring|initial ring|masonic ring|half sovereign ring|full sovereign ring|krugerrand ring|coin ring|boxing glove ring|basket weave ring|bark ring|belcher ring|curb ring|rope ring|cuban ring|dice ring|st christopher ring|panther ring|eagle ring|gents 18ct ring|gents 9ct ring|gents 22ct ring|gentlemans ring|gents dress ring|gypsy set ring|flush set ring|nugget style ring""".split('|')
 
 
 def surl(term, sort, page):
@@ -115,7 +115,13 @@ async def run():
             new.append(dict(id=i[:10], fid=i, desc=d['desc'], url=c['url'], img=c['img'], big=c['img'].replace('_PREVIEW', ''),
                             house=d.get('loc') or c['house'], sale=d.get('title', ''), lot=c['lotno'], when=when, est=est,
                             bid=bid, sd=sd, added=today, isNew=True, **r))
-        result = keep + new
+        result = []
+        for l in keep + new:
+            # re-sort kept lots with the latest rules (men's/women's, type)
+            r = classify(l.get('desc') or '')
+            if r:
+                l.update(gender=r['gender'], gsure=r['gsure'], type=r['type'])
+                result.append(l)
         # keep the detail cache small: only lots still listed
         live = set(cards) | {l['fid'] for l in result}
         det = {k: v for k, v in det.items() if k in live}

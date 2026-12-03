@@ -17,7 +17,7 @@ FAKE = re.compile(r'plated|rolled gold|gold[- ]?tone|\bgilt\b|gilded|gold[- ]col
 SILVER = re.compile(r'\bsilver\b|sterling|\b925\b', re.I)
 MIXED = re.compile(r'\bcollection\b|\bgroup\b|\bvarious\b|\bmixed\b|\bassorted\b|\bquantity\b|\bselection\b|\bbox of\b|\btray of\b|\bbag of\b|\bjob lot\b|\blot of\b|\band another\b|\band other\b|\btogether with\b|\bwith another\b|\boddments\b|\bscrap\b|\bbroken\b|\bodd earring|\bsingle earring|\bodd\b|\bparts?\b|\bspares\b', re.I)
 MULTI = re.compile(r'\b(?:two|three|four|five|six|seven|eight|nine|ten|\d{1,2})\s+(?:x\s+)?(?:[\w\'-]+\s+){0,4}?(?:rings|pairs)\b|\brings\b|\bpairs of\b|\bboth\b|\(\s*[2-9]\s*\)|\bfinger sizes\b|; and an? \b', re.I)
-OTHERITEM = re.compile(r'necklace|necklet|pendant|\bchain\b|bracelet|bangle|brooch|cufflink|cuff link|\bwatch\b|\bcharm\b|locket|tie pin|stick pin|\bset of\b|jewellery set|matching set|gift set|\bsuite\b|parure|\bcoin\b(?! ring)|medal|\bfob\b', re.I)
+OTHERITEM = re.compile(r'necklace|necklet|pendant|\bchain\b|bracelet|bangle|brooch|cufflink|cuff link|\bwatch\b|\bcharm\b|locket|tie pin|stick pin|\bset of\b|jewellery set|matching set|gift set|\bsuite\b|parure|\bcoin\b(?! ring)|medal|\bfob\b|wrist ?watch|chapter ring|\bbezel ring\b', re.I)
 RING = re.compile(r'\brings?\b|\bband\b|\bsignet\b|\bsolitaire\b|\beternity\b', re.I)
 NOTRING = re.compile(r'\b(?:key|jump|split|bolt|napkin|spring|curtain|o)[- ]rings?\b|\brings? (?:box|stand|holder|tray|sizer|mandrel|gauge|clasp)\b', re.I)
 EARR = re.compile(r'ear[- ]?rings?|ear ?studs?|\bear (?:pendants|drops|clips)\b|\bhoops\b|\bsleepers\b|\bcreoles\b|\bhuggies?\b|\bstud earrings\b', re.I)
@@ -26,6 +26,13 @@ WOMEN = re.compile(r"\bladies\b|\blady'?s\b|\bladys\b|\bwom[ae]n'?s?\b|\bfemale\
 SIZE = re.compile(r'\bsize[:\s]*([A-Z])(?![a-z])(?:\s?(?:1/2|½|and a half))?', re.I)
 WIDTH = re.compile(r'(\d{1,2}(?:\.\d)?)\s?mm\b(?:\s*(?:wide|width|band))?', re.I)
 GEM = re.compile(r'\d\.\d+\s?(?:ct|carat)s?\b|diamond|sapphire|ruby|emerald|opal|amethyst|garnet|topaz|aquamarine|peridot|citrine|tanzanite|tourmaline|morganite|onyx|jade|pearl|cz\b|cubic zirconia|zircon|moissanite|\bstones?\b|gem|paste|spinel|turquoise|coral|moonstone|lapis|bloodstone', re.I)
+
+# design words that point to a men's ring / a women's ring when no "gents"/"ladies" wording is given
+KEEPBUCK = re.compile(r'\bkeeper\b|\bbuckle\b|\bbelt ring\b|\bstrap ring\b', re.I)
+MENDESIGN = re.compile(r"sovereign|\bgypsy\b|\bgipsy\b|\bnugget\b|krugerrand|\bsignet\b|\bkeeper\b|\bbuckle\b|basket[- ]?weave|\bbark\b|\bcurb\b|\bbelcher\b|\bcuban\b|\brope\b|\bchunky\b|\bheavy\b|\bsubstantial\b|\bonyx\b|tiger'?s?[- ]eye|bloodstone|\blion\b|horse ?shoe|\bdice\b|\bskull\b|masonic|boxing glove|\bpanther\b|\beagle\b|\bhorse\b|\bdollar\b|st\.? christopher|\binitial\b|\bmonogram|\bseal\b|intaglio|flush[- ]set|\bstarburst\b|\btable\b|\bpanel\b|\bsquare[- ]top|\bwide band\b|\bbarrel\b|\bbark[- ]effect|\bsolid gold band\b", re.I)
+WOMENDESIGN = re.compile(r"cluster|trilogy|three[- ]stone|3[- ]stone|five[- ]stone|5[- ]stone|seven[- ]stone|eternity|solitaire|single[- ]stone|half[- ]hoop|crossover|cross[- ]over|\bhalo\b|daisy|flower|floral|\bpetal|\bbow\b|\bheart|cocktail|\bdress ring|cameo|filigree|\bvine\b|\bleaf\b|\bbutterfly|\bstacking|\bstacker|\bmarquise|navette|\bboat\b|\btwist|\bwishbone|\bpromise\b|\bbridal|\bengagement|\bpearl|\bopal|\billusion|\bpav[eé]\b|\btiara|\bcrown\b|\bkeeper set|\bpuzzle|lovers?'? knot|\bmourning|\bdainty|\bdelicate|\bpetite", re.I)
+STRONGMEN = re.compile(r"sovereign|\\bgypsy\\b|\\bgipsy\\b|\\bnugget\\b|krugerrand|\\bsignet\\b|\\bonyx\\b|tiger'?s?[- ]eye|masonic|\\blion\\b|horse ?shoe|boxing glove|\\bpanther\\b|\\bdollar\\b|\\binitial\\b", re.I)
+COLOURGEM = re.compile(r'sapphire|ruby|rubies|emerald|opal|amethyst|garnet|topaz|aquamarine|peridot|citrine|tanzanite|tourmaline|morganite|pearl|spinel|turquoise|coral|moonstone|kyanite|diopside|alexandrite|tsavorite|iolite|chrysoprase|chalcedony|agate|hardstone|marcasite|quartz|pink|blue stone|green stone|red stone|purple', re.I)
 
 # type key -> (label, eBay search phrase)
 TYPES = {
@@ -137,17 +144,23 @@ def ring_gender(t, size, w):
         return 'women', True
     if men and women:
         return ('men' if men.start() < women.start() else 'women'), True
-    if re.search(r'sovereign|\bgypsy\b|\bgipsy\b|\bnugget\b|krugerrand', t, re.I):
+    # no gents/ladies wording: decide from the design first, then size and weight
+    tiny = bool(size) and size <= 'N'
+    small = bool(size) and size <= 'P'
+    if (KEEPBUCK.search(t) or STRONGMEN.search(t)) and not tiny:
         return 'men', False
-    if size:
-        if size >= 'S':
+    if small:
+        return 'women', False
+    wd, md = WOMENDESIGN.search(t), MENDESIGN.search(t)
+    if wd or COLOURGEM.search(t):
+        return 'women', False
+    big = size >= 'S' if size else False
+    if GEM.search(t):
+        # stone-set rings are only men's when clearly big and heavy
+        if (size and size >= 'U') or (size and size >= 'S' and w and w >= 4.5) or (not size and w and w >= 8) or (md and (not size or size >= 'R')):
             return 'men', False
-        if size <= 'P':
-            return 'women', False
-    gem = bool(GEM.search(t))
-    if re.search(r'signet', t, re.I):
-        return 'men', False
-    if w and w >= 9 and not gem:
+        return 'women', False
+    if md or big or (w and w >= 7):
         return 'men', False
     m = WIDTH.search(t)
     if m and re.search(r'band|wedding|court|d[- ]shape', t, re.I):
@@ -171,6 +184,8 @@ def ring_type(t, g):
             return 'm_gypsy'
         if r(r'nugget'):
             return 'm_nugget'
+        if KEEPBUCK.search(t):
+            return 'm_plain'
         if gem:
             return 'm_diamond'
         if r(r'wedding|\bband\b|court|d[- ]shape|russian|keeper'):
