@@ -1,0 +1,221 @@
+<!doctype html><html lang="en-GB"><head>
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#131210"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="HoH Search"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Hatton of Hull Search Engine – Listing Maker</title>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=gambetta@500,600&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#f7f4ee;--card:#fffdf9;--ink:#221d16;--mute:#6f6556;--line:#e6dfd2;--gold:#a8791f;--gold2:#d7b05a;--chip:#efe7d7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Satoshi,system-ui,sans-serif;font-size:15px;line-height:1.45}
+.brand{background:#131210;border-bottom:1px solid #3a2f1a}.brand-in{max-width:1280px;margin:0 auto;padding:22px 20px 18px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.logo{width:min(460px,86vw);height:auto;display:block;-webkit-mask-image:radial-gradient(ellipse 58% 75% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 58% 75% at 50% 50%,#000 70%,transparent 100%)}
+.se{font-family:Gambetta,Georgia,serif;color:#d4a85c;letter-spacing:.42em;text-transform:uppercase;font-size:clamp(12px,1.6vw,16px);padding-left:.42em}
+header{padding:32px 20px 12px;max-width:1280px;margin:0 auto}
+h1{font-family:Gambetta,Georgia,serif;font-weight:600;font-size:clamp(26px,4vw,40px);margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mute);max-width:820px;margin:0}
+.nav{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.nav a{color:#d4a85c;text-decoration:none;border:1px solid #5a4723;border-radius:999px;padding:7px 16px;font-weight:600;font-size:14px}
+.nav a[aria-current=page]{background:#d4a85c;color:#131210;border-color:#d4a85c}
+
+.wrap{max-width:1280px;margin:0 auto;padding:8px 20px 40px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h2{font-family:Gambetta,Georgia,serif;font-weight:600;font-size:21px;margin:0 0 4px}
+.panel .hint{color:var(--mute);font-size:13.5px;margin:0 0 12px}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px dashed #d8c9a8;border-radius:12px;padding:26px 14px;text-align:center;cursor:pointer;background:#fbf8f1;color:var(--mute)}
+.drop b{color:var(--ink);font-size:16px}.drop.over{border-color:var(--gold);background:#f6eedc}
+.drop input{display:none}
+.opts{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0 4px;font-size:14px;color:var(--mute)}.opts label{display:flex;gap:6px;align-items:center}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.pic{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.pic .im{position:relative;aspect-ratio:1/1;background:#fff}
+.pic .im img{width:100%;height:100%;object-fit:contain;display:block}
+.pic .st{position:absolute;inset:auto 8px 8px 8px;background:rgba(19,18,16,.82);color:#f3e3bf;font-size:12.5px;border-radius:8px;padding:6px 9px;text-align:center}
+.pic .row{display:flex;gap:6px;padding:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}.btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#fff;border:0}
+.btn.sm{padding:5px 10px;font-size:12.5px}.btn[disabled]{opacity:.5;cursor:default}
+.pic .row .btn{flex:1;justify-content:center}
+.bar2{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+form label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--mute)}
+form .full{grid-column:1/-1}
+input[type=checkbox]{width:auto;flex:none}
+input,select,textarea{font:inherit;font-weight:400;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 10px;color:var(--ink);width:100%}
+textarea{resize:vertical;min-height:72px}
+.out{margin-top:16px;display:flex;flex-direction:column;gap:14px}
+.ob{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.ob h3{margin:0 0 8px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ob h3 small{font-weight:500;color:var(--mute)}
+.ttl{font-weight:700;font-size:16px;line-height:1.35}
+.ob pre{white-space:pre-wrap;font:inherit;font-size:14px;margin:0}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}.spec span:nth-child(odd){color:var(--mute)}
+.price{display:grid;grid-template-columns:1fr auto;gap:5px 12px;font-size:14px}.price span:nth-child(even){font-weight:700;text-align:right}
+.price .big{color:#1f6b3a;font-size:16px}
+.over80{color:#a3261b}
+.drafts{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.dr{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:14px;background:#fff}.dr span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#131210;color:#f3e3bf;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}.toast.on{opacity:1}
+@media (max-width:860px){.wrap{grid-template-columns:1fr;padding:6px 12px 40px}}
+@media (max-width:480px){form{grid-template-columns:1fr 1fr;gap:8px}.pics{gap:8px}.panel{padding:13px}}
+</style></head><body>
+<div class="brand"><div class="brand-in"><img src="hoh-logo.jpg" alt="Hatton of Hull" class="logo"><div class="se">Search Engine</div><nav class="nav"><a href="./">Chains &amp; Bracelets</a><a href="jewellery.html">Rings &amp; Earrings</a><a href="underpriced.html">Underpriced</a><a href="listing.html" aria-current="page">Listing Maker</a></nav></div></div>
+<header><h1>Listing maker</h1><p class="sub">Upload photos of a piece and fill in its details. The photos are cut out and placed on a clean white background, and the piece itself is left exactly as photographed. Then copy the ready-made eBay title, description and item specifics.</p></header>
+<div class="wrap">
+<section class="panel">
+<h2>1. Photos</h2><p class="hint">The background is removed on your phone, so nothing is uploaded anywhere. The first photo takes longer while it loads the cut-out tool. After that each photo takes a few seconds.</p>
+<label class="drop" id="drop"><b>Tap to add photos</b><span>or drag them here · JPG or PNG</span><input type="file" id="file" accept="image/*" multiple></label>
+<div class="opts"><label><input type="checkbox" id="shadow" checked> Soft shadow under piece</label><label><input type="checkbox" id="sq" checked> Square 1600 × 1600</label></div>
+<div class="pics" id="pics"></div>
+<div class="bar2" id="allbar" hidden><button class="btn gold" id="saveall">Save all to Photos</button><button class="btn" id="clearp">Clear photos</button></div>
+</section>
+<section class="panel">
+<h2>2. Details</h2><p class="hint">Paste the auction description to fill most of this in, then check it.</p>
+<form id="f" onsubmit="return false">
+<label class="full">Auction description (optional)<textarea id="paste" placeholder="e.g. A substantial hallmarked 9ct gold belcher chain… Approximate length: 61cm. Approximate weight: 68.12 grams."></textarea></label>
+<div class="full"><button class="btn sm" id="fill" type="button">Fill in from description</button></div>
+<label>Item<select id="item"><option>Chain</option><option>Bracelet</option><option>Ring</option><option>Earrings</option><option>Pendant</option><option>Bangle</option><option>Necklace</option></select></label>
+<label>Style<input id="style" list="styles" placeholder="e.g. Belcher, Curb, Signet"></label>
+<label>Carat<select id="carat"><option>9ct</option><option>14ct</option><option>18ct</option><option>22ct</option></select></label>
+<label>Colour<select id="colour"><option>Yellow</option><option>White</option><option>Rose</option><option>Two-tone</option><option>Tri-colour</option></select></label>
+<label>Weight (g)<input id="w" inputmode="decimal" placeholder="68.1"></label>
+<label>Length (cm)<input id="len" inputmode="decimal" placeholder="61"></label>
+<label>Width (mm)<input id="wid" inputmode="decimal" placeholder="optional"></label>
+<label>Ring size<input id="size" placeholder="e.g. T"></label>
+<label>For<select id="who"><option>Unisex</option><option>Men's</option><option>Women's</option></select></label>
+<label>Clasp<input id="clasp" list="clasps" placeholder="e.g. Lobster"></label>
+<label>Hallmark<select id="hm"><option>Fully hallmarked</option><option>Stamped 375 / 9ct</option><option>Tested, not hallmarked</option></select></label>
+<label>Assay office / year<input id="hmd" placeholder="e.g. Birmingham 1987"></label>
+<label>Stones<input id="stones" placeholder="none"></label>
+<label>Condition<select id="cond"><option>Pre-owned, excellent</option><option>Pre-owned, very good</option><option>Pre-owned, good with light wear</option><option>New</option></select></label>
+<label>Stock ref<input id="ref" placeholder="e.g. #A011"></label>
+<label class="full">Extra notes<textarea id="notes" placeholder="anything else worth saying"></textarea></label>
+<label class="full">Closing line<textarea id="post"></textarea></label>
+</form>
+<datalist id="styles"></datalist>
+<datalist id="clasps"><option>Lobster</option><option>Bolt ring</option><option>Box clasp</option><option>Trigger</option><option>Barrel</option><option>Toggle</option></datalist>
+<div class="out">
+<div class="ob"><h3>eBay title <small id="tlen"></small><button class="btn sm" data-copy="title">Copy</button></h3><div class="ttl" id="title"></div></div>
+<div class="ob"><h3>Price guide <small id="gsrc"></small></h3><div class="price" id="price"></div></div>
+<div class="ob"><h3>Item specifics<button class="btn sm" data-copy="specs">Copy</button></h3><div class="spec" id="specs"></div></div>
+<div class="ob"><h3>Description<button class="btn sm" data-copy="desc">Copy</button></h3><pre id="desc"></pre></div>
+<div class="ob"><h3>Drafts <button class="btn sm pri" id="save">Save draft</button></h3><div class="drafts" id="drafts"><span class="hint">Saved drafts appear here, on this phone. Photos aren't saved, so save them to Photos first.</span></div></div>
+</div>
+</section>
+</div>
+<div class="toast" id="toast"></div>
+<script type="module">
+const $=id=>document.getElementById(id);
+const PUR={'9ct':.375,'14ct':.585,'18ct':.75,'22ct':.916};
+const STY={Chain:['Belcher','Curb','Cuban','Figaro','Rope','Box','Byzantine','Herringbone','Prince of Wales','Franco','Snake','Anchor','Trace','Singapore','Albert','Fancy link','Twist'],Necklace:['Belcher','Curb','Rope','Herringbone','Box','Snake','Fancy link'],Bracelet:['Curb','Cuban','Belcher','Figaro','Rope','Byzantine','Gate','Charm','Albert','Fancy link','Tennis','Identity','Herringbone'],Bangle:['Hinged','Solid','Torque','Engraved','Cuff'],Ring:['Signet','Sovereign','Band','Wedding band','Gypsy','Solitaire','Cluster','Eternity','Half eternity','Trilogy','Dress','Keeper','Nugget'],Earrings:['Hoop','Creole','Huggie','Stud','Drop','Cluster'],Pendant:['Sovereign','Coin','Cross','Locket','Heart','Initial','St Christopher']};
+let gold=null,gsrc='',E={};
+const gbp=n=>'£'+Math.round(n).toLocaleString('en-GB');
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1600)};
+const FIELDS=['paste','item','style','carat','colour','w','len','wid','size','who','clasp','hm','hmd','stones','cond','ref','notes','post'];
+const POST_DEFAULT='Photos are of the actual item. Every piece is weighed and checked by Hatton of Hull before listing. Any questions, please message us.';
+$('post').value=localStorage.getItem('lm_post')||POST_DEFAULT;
+function styles(){$('styles').innerHTML=(STY[$('item').value]||[]).map(s=>`<option>${s}</option>`).join('')}
+
+/* ---------- auto-fill from a description ---------- */
+function fill(){const t=$('paste').value;if(!t.trim()){toast('Paste a description first');return}
+ const lo=t.toLowerCase();
+ const w=t.match(/(\d+(?:\.\d+)?)\s?(?:g|gr|gms?|grams?|grammes?)\b/i);if(w)$('w').value=w[1];
+ const cm=t.match(/(\d+(?:\.\d+)?)\s?cm/i),mm=t.match(/length[^\d]{0,20}(\d{2,4})\s?mm/i),inch=t.match(/(\d+(?:\.\d+)?)\s?(?:"|”|in\b|inch)/i);
+ if(cm)$('len').value=cm[1];else if(mm)$('len').value=(mm[1]/10).toFixed(1).replace(/\.0$/,'');else if(inch)$('len').value=(inch[1]*2.54).toFixed(1).replace(/\.0$/,'');
+ const wd=t.match(/(?:width|wide)[^\d]{0,12}(\d+(?:\.\d+)?)\s?mm/i)||t.match(/(\d+(?:\.\d+)?)\s?mm\s?(?:wide|width)/i);if(wd)$('wid').value=wd[1];
+ const c=t.match(/\b(9|14|18|22)\s?(?:ct|k|kt|carat)\b/i);if(c)$('carat').value=c[1]+'ct';else if(/\b375\b/.test(t))$('carat').value='9ct';
+ if(/white gold/i.test(t))$('colour').value='White';else if(/rose gold/i.test(t))$('colour').value='Rose';else if(/tri[- ]?colou?r|three colou?r/i.test(t))$('colour').value='Tri-colour';else if(/two[- ]?tone|bi[- ]?colou?r/i.test(t))$('colour').value='Two-tone';else $('colour').value='Yellow';
+ const items=[['Earrings',/earring|studs|hoops|creoles|huggies/],['Bangle',/bangle/],['Bracelet',/bracelet/],['Ring',/\bring\b|signet|band\b/],['Pendant',/pendant|locket/],['Chain',/chain/],['Necklace',/necklace|collar/]];
+ for(const [k,r] of items)if(r.test(lo)){$('item').value=k;break}styles();
+ const all=[...new Set(Object.values(STY).flat())].sort((a,b)=>b.length-a.length);for(const s of all)if(lo.includes(s.toLowerCase())){$('style').value=s;break}
+ const sz=t.match(/size\s([A-Z](?:\s?½|\s?1\/2)?)\b/);if(sz)$('size').value=sz[1];
+ const cl=t.match(/(lobster|bolt ring|box clasp|trigger|barrel|toggle)/i);if(cl)$('clasp').value=cl[1][0].toUpperCase()+cl[1].slice(1).toLowerCase();
+ if(/hallmark/i.test(t))$('hm').value='Fully hallmarked';else if(/\b375\b|stamped/i.test(t))$('hm').value='Stamped 375 / 9ct';
+ const ao=t.match(/(Birmingham|Sheffield|London|Edinburgh|Chester|Glasgow)(?:[^.]{0,12}?(\b(?:18|19|20)\d\d\b))?/i);if(ao)$('hmd').value=ao[1][0].toUpperCase()+ao[1].slice(1).toLowerCase()+(ao[2]?' '+ao[2]:'');
+ if(/\bmen'?s|gents?\b|gentleman/i.test(t))$('who').value="Men's";else if(/ladies|women'?s|lady'?s/i.test(t))$('who').value="Women's";
+ const sm=t.match(/(diamonds?|sapphires?|rub(?:y|ies)|emeralds?|amethysts?|garnets?|opals?|pearls?|cubic zirconia|cz|topaz|citrine|peridot)/i);$('stones').value=sm?sm[1].toLowerCase():'';
+ render();toast('Filled in, please check the details')}
+
+/* ---------- text generation ---------- */
+const v=id=>$(id).value.trim();
+function lenTxt(){const l=parseFloat(v('len'));if(!l)return null;const i=Math.round(l/2.54*2)/2;return {cm:(Math.round(l*10)/10)+'cm',inch:(i%1?i:i.toFixed(0))+'"'}}
+function heavy(){const w=parseFloat(v('w'))||0,it=v('item');return (it==='Chain'||it==='Necklace')?w>=25:(it==='Bracelet'||it==='Bangle')?w>=20:it==='Ring'?w>=8:false}
+function noun(){const it=v('item'),st=v('style');if(it==='Chain')return [st,'Chain Necklace'];if(it==='Necklace')return [st,'Necklace'];if(it==='Ring')return [st&&!/ring/i.test(st)?st:st.replace(/\s?ring/i,''),'Ring'];if(it==='Earrings')return [st,'Earrings'];return [st,it]}
+function title(){const L=lenTxt(),w=parseFloat(v('w')),[st,n]=noun(),who=v('who');
+ const core=[heavy()?'Heavy':'',`${v('carat')} ${v('colour')==='Yellow'?'Yellow ':v('colour')+' '}Gold`,st,n].filter(Boolean).join(' ').replace(/\s+/g,' ');
+ const opt=[[L?L.inch:'',5],[L?L.cm:'',4],[w?(Math.round(w*10)/10)+'g':'',6],[v('item')==='Ring'&&v('size')?'Size '+v('size'):'',5],[v('stones')&&!/none/i.test(v('stones'))?cap(v('stones')):'',3],[v('hm')==='Fully hallmarked'?'Hallmarked':v('hm').startsWith('Stamped')?'375':'',2],[who!=='Unisex'?who:'',1],['Solid',0]];
+ let parts=[core,...opt.filter(o=>o[0]).map(o=>o[0])];let t=parts.join(' ');
+ const rank=opt.filter(o=>o[0]).sort((a,b)=>a[1]-b[1]).map(o=>o[0]);
+ while(t.length>80&&rank.length){const drop=rank.shift();parts=parts.filter(p=>p!==drop);t=parts.join(' ')}
+ return t}
+const cap=s=>s.replace(/\b\w/g,c=>c.toUpperCase());
+function specs(){const L=lenTxt(),it=v('item'),st=v('style'),stone=v('stones')&&!/none/i.test(v('stones'));
+ const S=[['Type',it==='Chain'||it==='Necklace'?'Chain':it],['Metal',v('colour')+' Gold'],['Metal Purity',v('carat')],['Main Stone',stone?cap(v('stones')):'No Stone'],['Style',st||'—'],['Department',v('who')==="Men's"?'Men':v('who')==="Women's"?'Women':'Unisex Adults'],['Brand','Unbranded'],['Total Weight (g)',v('w')||'—']];
+ if(L)S.push(['Length',L.inch+' ('+L.cm+')']);if(v('wid'))S.push(['Width',v('wid')+' mm']);if(it==='Ring'&&v('size'))S.push(['Ring Size',v('size')]);if(v('clasp'))S.push(['Closure',v('clasp')]);
+ S.push(['Hallmarked',v('hm').startsWith('Tested')?'No':'Yes']);S.push(['Condition',v('cond')]);return S}
+function desc(){const L=lenTxt(),w=v('w'),[st,n]=noun(),it=v('item'),stone=v('stones')&&!/none/i.test(v('stones'));
+ const head=[`${v('carat')} ${v('colour')} Gold ${[st,n].filter(Boolean).join(' ')}`.replace(/\s+/g,' '),w?w+'g':'',L?L.inch+' ('+L.cm+')':''].filter(Boolean).join(' – ');
+ const intro=`A ${heavy()?'heavy, ':''}solid ${v('carat')} ${v('colour').toLowerCase()} gold ${[st,n].filter(Boolean).join(' ').toLowerCase()}${v('hm')==='Fully hallmarked'?', fully hallmarked'+(v('hmd')?' ('+v('hmd')+')':''):v('hm').startsWith('Stamped')?', stamped 375':''}${stone?', set with '+v('stones'):''}.`;
+ const B=['Metal: Solid '+v('carat')+' '+v('colour').toLowerCase()+' gold ('+({'9ct':'375','14ct':'585','18ct':'750','22ct':'916'}[v('carat')])+')'];
+ if(w)B.push('Weight: '+w+'g');if(L)B.push('Length: '+L.cm+' ('+L.inch+')');if(v('wid'))B.push('Width: '+v('wid')+'mm');if(it==='Ring'&&v('size'))B.push('Ring size: '+v('size'));if(v('clasp'))B.push('Clasp: '+v('clasp'));
+ B.push('Hallmark: '+v('hm')+(v('hmd')?', '+v('hmd'):''));if(stone)B.push('Stones: '+v('stones'));B.push('Condition: '+v('cond'));
+ return [head,'',intro,v('notes')?'\n'+v('notes'):'','','Details',...B.map(b=>'• '+b),'',v('post'),v('ref')?'\nRef: '+v('ref'):''].filter((x,i,a)=>!(x===''&&a[i-1]==='')).join('\n').trim()}
+function ebayKey(){const it=v('item'),st=v('style').toLowerCase(),men=v('who')==="Men's",stone=v('stones')&&!/none/i.test(v('stones'));
+ if(it==='Earrings')return st.includes('creole')?'e_creole':st.includes('huggie')?'e_huggie':st.includes('hoop')?'e_hoop':st.includes('drop')?'e_drop':st.includes('cluster')?'e_cluster':st.includes('stud')?(stone&&/diamond/i.test(v('stones'))?'e_dstud':'e_stud'):'e_other';
+ if(it!=='Ring')return null;if(men)return st.includes('sovereign')?'m_sovereign':st.includes('gypsy')?'m_gypsy':st.includes('signet')?'m_signet':st.includes('nugget')?'m_nugget':/diamond/i.test(v('stones'))?'m_diamond':st.includes('band')?'m_band':'m_plain';
+ return st.includes('solitaire')?'w_solitaire':st.includes('half')?'w_halfhoop':st.includes('eternity')?'w_eternity':st.includes('trilogy')?'w_trilogy':st.includes('cluster')?'w_cluster':st.includes('signet')?'w_signet':st.includes('band')?'w_band':/diamond/i.test(v('stones'))?'w_diamond':stone?'w_gem':'w_plain'}
+function price(){const w=parseFloat(v('w'));const P=[];if(gold&&w){const stone=v('stones')&&!/none/i.test(v('stones'));const melt=w*(stone?.6:1)*PUR[v('carat')]*gold;
+ P.push(['Melt value of the gold'+(stone?' (60% of weight, stones)':''),gbp(melt)]);P.push(['Scrap payout (about 90%)',gbp(melt*.9)]);P.push(['Lowest sensible price (melt + 10%)',`<span class="big">${gbp(melt*1.1)}</span>`])}
+ else P.push(['Add the weight to see the gold value','']);
+ const k=ebayKey(),r=k&&E.rows&&(E.rows[k+'|'+v('carat')]||E.rows[k+'|gold']);if(r&&r.avg)P.push(['eBay average sold, this type (12 months)',gbp(r.avg)+' · '+Number(r.sold).toLocaleString('en-GB')+' sold']);
+ const q=encodeURIComponent(`${v('carat')} gold ${v('style')} ${v('item').toLowerCase()}`.replace(/\s+/g,' '));
+ P.push([`<a class="btn sm" target="_blank" rel="noopener" href="https://www.ebay.co.uk/sch/i.html?_nkw=${q}&LH_Sold=1&LH_Complete=1&LH_PrefLoc=1">Check eBay sold listings →</a>`,'']);
+ return P.map(([a,b])=>`<span>${a}</span><span>${b}</span>`).join('')}
+function render(){const t=title();$('title').textContent=t;$('tlen').innerHTML=`<span class="${t.length>80?'over80':''}">${t.length}/80</span>`;
+ $('specs').innerHTML=specs().map(([a,b])=>`<span>${a}</span><span>${b}</span>`).join('');$('desc').textContent=desc();$('price').innerHTML=price()}
+$('item').addEventListener('change',styles);$('fill').onclick=fill;
+FIELDS.forEach(id=>$(id).addEventListener('input',()=>{if(id==='post')localStorage.setItem('lm_post',$('post').value);render()}));
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const k=b.dataset.copy;const txt=k==='title'?title():k==='desc'?desc():specs().map(([a,c])=>a+': '+c).join('\n');
+ try{await navigator.clipboard.writeText(txt);toast('Copied')}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('Copied')}});
+
+/* ---------- drafts ---------- */
+const DK='lm_drafts';const getD=()=>JSON.parse(localStorage.getItem(DK)||'[]');
+function drawD(){const D=getD();$('drafts').innerHTML=D.length?D.map((d,i)=>`<div class="dr"><span>${d.ref?d.ref+' · ':''}${d.title}</span><button class="btn sm" data-l="${i}">Open</button><button class="btn sm" data-x="${i}">Delete</button></div>`).join(''):'<span class="hint">Saved drafts appear here, on this phone. Photos aren\'t saved, so save them to Photos first.</span>';
+ $('drafts').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const d=getD()[b.dataset.l];FIELDS.forEach(id=>{if(d.f[id]!=null)$(id).value=d.f[id]});styles();render();toast('Draft opened')});
+ $('drafts').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const D=getD();D.splice(b.dataset.x,1);localStorage.setItem(DK,JSON.stringify(D));drawD()})}
+$('save').onclick=()=>{const f={};FIELDS.forEach(id=>f[id]=$(id).value);const D=getD();const i=D.findIndex(d=>d.title===title());const rec={title:title(),ref:v('ref'),f,at:Date.now()};if(i>=0)D[i]=rec;else D.unshift(rec);localStorage.setItem(DK,JSON.stringify(D.slice(0,50)));drawD();toast('Draft saved')};
+
+/* ---------- photos ---------- */
+let lib=null;const shots=[];
+async function loadLib(){if(!lib)lib=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm');return lib}
+async function shrink(file,max=1600){const bmp=await createImageBitmap(file);const s=Math.min(1,max/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',.95))}
+async function compose(cut){const img=await createImageBitmap(cut);const W=img.width,H=img.height;const t=document.createElement('canvas');t.width=W;t.height=H;const tx=t.getContext('2d');tx.drawImage(img,0,0);
+ const a=tx.getImageData(0,0,W,H).data;let x0=W,y0=H,x1=0,y1=0;for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2)if(a[(y*W+x)*4+3]>24){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+ if(x1<=x0){x0=0;y0=0;x1=W;y1=H}const bw=x1-x0+2,bh=y1-y0+2;
+ const sq=$('sq').checked;const OW=sq?1600:Math.round(bw*1.16),OH=sq?1600:Math.round(bh*1.16);const pad=.08;const sc=Math.min(OW*(1-2*pad)/bw,OH*(1-2*pad)/bh);
+ const dw=bw*sc,dh=bh*sc,dx=(OW-dw)/2,dy=(OH-dh)/2;const o=document.createElement('canvas');o.width=OW;o.height=OH;const ox=o.getContext('2d');ox.fillStyle='#fff';ox.fillRect(0,0,OW,OH);
+ if($('shadow').checked){ox.save();ox.filter='blur('+Math.round(OW/60)+'px)';ox.fillStyle='rgba(0,0,0,.16)';ox.beginPath();ox.ellipse(OW/2,dy+dh*.985,dw*.36,Math.max(8,dh*.025),0,0,Math.PI*2);ox.fill();ox.restore()}
+ ox.drawImage(t,x0,y0,bw,bh,dx,dy,dw,dh);return await new Promise(r=>o.toBlob(r,'image/jpeg',.93))}
+function picEl(s){const d=document.createElement('div');d.className='pic';d.innerHTML=`<div class="im"><img alt="Photo ${s.n}"><div class="st">Waiting…</div></div><div class="row"><button class="btn sm" data-a="t" disabled>Show original</button><a class="btn sm pri" data-a="d" download="hoh-photo-${s.n}.jpg">Save</a></div>`;return d}
+function upd(s){const im=s.el.querySelector('img'),st=s.el.querySelector('.st'),t=s.el.querySelector('[data-a=t]'),dl=s.el.querySelector('[data-a=d]');
+ const showOrig=s.view==='orig'||!s.out;im.src=showOrig?s.origURL:s.outURL;st.style.display=s.msg?'block':'none';st.textContent=s.msg||'';
+ t.disabled=!s.out;t.textContent=s.view==='orig'?'Show white background':'Show original';dl.href=showOrig?s.origURL:s.outURL;dl.download=`hoh${v('ref')?'-'+v('ref').replace(/[^\w]/g,''):''}-photo-${s.n}${showOrig?'-original':''}.jpg`}
+let queue=Promise.resolve(),count=0;
+function add(files){$('allbar').hidden=false;for(const f of files){if(!f.type.startsWith('image/'))continue;const s={n:++count,file:f,view:'out',msg:'Waiting…'};s.origURL=URL.createObjectURL(f);s.el=picEl(s);$('pics').appendChild(s.el);shots.push(s);
+ s.el.querySelector('[data-a=t]').onclick=()=>{s.view=s.view==='orig'?'out':'orig';upd(s)};upd(s);queue=queue.then(()=>proc(s))}}
+async function proc(s){try{s.msg=lib?'Removing background…':'Loading the cut-out tool (first photo only)…';upd(s);const L=await loadLib();const small=await shrink(s.file);
+ s.msg='Removing background…';upd(s);const cut=await L.removeBackground(small,{model:'isnet_fp16',output:{format:'image/png'},progress:(k,c,t)=>{if(/fetch/.test(k)&&t){s.msg='Loading the cut-out tool… '+Math.round(c/t*100)+'%';upd(s)}}});
+ s.out=await compose(cut);s.outURL=URL.createObjectURL(s.out);s.msg='';upd(s)}catch(e){console.error(e);s.msg='Could not cut this one out, the original is kept';upd(s);setTimeout(()=>{s.msg='';upd(s)},4000)}}
+$('file').onchange=e=>{add(e.target.files);e.target.value=''};
+const dz=$('drop');['dragenter','dragover'].forEach(k=>dz.addEventListener(k,e=>{e.preventDefault();dz.classList.add('over')}));['dragleave','drop'].forEach(k=>dz.addEventListener(k,e=>{e.preventDefault();dz.classList.remove('over')}));dz.addEventListener('drop',e=>add(e.dataTransfer.files));
+$('clearp').onclick=()=>{shots.length=0;$('pics').innerHTML='';$('allbar').hidden=true};
+$('saveall').onclick=async()=>{const fs=shots.map(s=>new File([s.view==='orig'||!s.out?s.file:s.out],`hoh-photo-${s.n}.jpg`,{type:'image/jpeg'}));
+ if(navigator.canShare&&navigator.canShare({files:fs})){try{await navigator.share({files:fs});return}catch(e){if(e.name==='AbortError')return}}
+ for(const s of shots){s.el.querySelector('[data-a=d]').click();await new Promise(r=>setTimeout(r,400))}};
+
+/* ---------- data ---------- */
+(async()=>{try{const r=await fetch('https://api.gold-api.com/price/XAU/GBP',{cache:'no-store'});const j=await r.json();if(j.price>0){gold=j.price/31.1035;gsrc='live gold price'}}catch(e){}
+ if(!gold){try{const j=await fetch('data/gold.json',{cache:'no-store'}).then(r=>r.json());gold=j.gbp_per_g;gsrc="this morning's gold price"}catch(e){}}
+ if(gold)$('gsrc').textContent=gsrc+' · £'+(gold*.375).toFixed(2)+'/g for 9ct';
+ try{E=await fetch('data/ebay_demand.json',{cache:'no-store'}).then(r=>r.json())}catch(e){}render()})();
+styles();render();drawD();
+</script></body></html>

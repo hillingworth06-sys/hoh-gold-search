@@ -1,0 +1,117 @@
+<!doctype html><html lang="en-GB"><head>
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#131210"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="HoH Search"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Hatton of Hull Search Engine – Underpriced Lots</title>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=gambetta@500,600&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#f7f4ee;--card:#fffdf9;--ink:#221d16;--mute:#6f6556;--line:#e6dfd2;--gold:#a8791f;--gold2:#d7b05a;--chip:#efe7d7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Satoshi,system-ui,sans-serif;font-size:15px;line-height:1.45}
+.brand{background:#131210;border-bottom:1px solid #3a2f1a}.brand-in{max-width:1280px;margin:0 auto;padding:22px 20px 18px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.logo{width:min(460px,86vw);height:auto;display:block;-webkit-mask-image:radial-gradient(ellipse 58% 75% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 58% 75% at 50% 50%,#000 70%,transparent 100%)}
+.se{font-family:Gambetta,Georgia,serif;color:#d4a85c;letter-spacing:.42em;text-transform:uppercase;font-size:clamp(12px,1.6vw,16px);padding-left:.42em}
+header{padding:32px 20px 12px;max-width:1280px;margin:0 auto}
+h1{font-family:Gambetta,Georgia,serif;font-weight:600;font-size:clamp(26px,4vw,40px);margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mute);max-width:820px;margin:0}
+.nav{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.nav a{color:#d4a85c;text-decoration:none;border:1px solid #5a4723;border-radius:999px;padding:7px 16px;font-weight:600;font-size:14px}
+.nav a[aria-current=page]{background:#d4a85c;color:#131210;border-color:#d4a85c}
+
+.bar{position:sticky;top:0;z-index:5;background:rgba(247,244,238,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1280px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-weight:500;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tab small{opacity:.65;margin-left:4px}
+select,input{font:inherit;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 10px;color:var(--ink)}
+.count{margin-left:auto;color:var(--mute);font-size:14px}
+.set{max-width:1280px;margin:0 auto;padding:6px 20px 0;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px;color:var(--mute)}
+.set label{display:flex;align-items:center;gap:6px}
+.set input[type=number]{width:72px;padding:5px 8px}
+.gp{background:#131210;color:#e3c27a;border-radius:10px;padding:8px 12px;font-weight:600}
+.gp small{color:#bfa979;font-weight:400}
+main{max-width:1280px;margin:0 auto;padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(60,40,10,.12)}
+.ph{position:relative;aspect-ratio:1/1;background:#eee6d6;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pf{position:absolute;left:10px;top:10px;background:#1f6b3a;color:#fff;font-weight:700;border-radius:999px;padding:5px 11px;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.ct{position:absolute;right:10px;top:10px;background:rgba(255,255,255,.94);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+.bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.desc{margin:0;font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nums{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:13.5px;background:#f3efe6;border-radius:10px;padding:9px 11px}
+.nums span:nth-child(even){text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.nums .hi{color:#1f6b3a}
+.fl{display:flex;flex-wrap:wrap;gap:5px}.fl span{font-size:11.5px;background:#fbefd9;color:#7a4e06;border-radius:6px;padding:2px 7px;font-weight:600}
+.meta{font-size:13px;color:var(--mute)}.meta b{color:var(--ink);font-weight:600}
+.open{margin-top:auto;color:var(--gold);font-weight:700;font-size:14px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px 10px}
+.note{max-width:1280px;margin:0 auto;padding:4px 20px 30px;color:var(--mute);font-size:13px}
+#more{display:block;margin:0 auto 30px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 22px;font:inherit;font-weight:600;cursor:pointer}
+@media (max-width:480px){main{grid-template-columns:1fr 1fr;gap:10px;padding:12px}.bd{padding:9px;gap:6px}.desc{font-size:13px}.nums{font-size:12px;padding:7px 8px;grid-template-columns:1fr}.nums span:nth-child(even){text-align:left;margin-bottom:3px}.meta{font-size:12px}.pf{font-size:13px;left:7px;top:7px}.ct{display:none}.bar-in,.set{padding-left:12px;padding-right:12px}}
+</style></head><body>
+<div class="brand"><div class="brand-in"><img src="hoh-logo.jpg" alt="Hatton of Hull" class="logo"><div class="se">Search Engine</div><nav class="nav"><a href="./">Chains &amp; Bracelets</a><a href="jewellery.html">Rings &amp; Earrings</a><a href="underpriced.html" aria-current="page">Underpriced</a><a href="listing.html">Listing Maker</a></nav></div></div>
+<header><h1>Underpriced lots</h1>
+<p class="sub">Upcoming gold lots where the price, with buyer's fees added, is still below what the gold alone is worth as scrap at today's gold price. Scrap value = weight × gold purity × today's price × the scrap payout you get. Only lots with a stated weight are included.</p></header>
+<div class="set"><span class="gp" id="gp">Loading gold price…</span>
+<label>Buyer's fees on top <input type="number" id="fee" min="0" max="60" step="1" value="30">%</label>
+<label>Scrap payout <input type="number" id="pay" min="50" max="100" step="1" value="90">%</label>
+<label>Min profit £<input type="number" id="minp" min="0" step="5" value="20"></label>
+<label><input type="checkbox" id="stones"> Include stone-set pieces</label>
+<label><input type="checkbox" id="mixed" checked> Include mixed lots</label></div>
+<div class="bar"><div class="bar-in">
+<button class="tab" data-m="est" aria-pressed="true">Estimate below scrap<small id="n-est"></small></button>
+<button class="tab" data-m="bid" aria-pressed="false">Bidding below scrap<small id="n-bid"></small></button>
+<select id="sort" aria-label="Sort"><option value="p">Biggest profit (£)</option><option value="r">Biggest profit (%)</option><option value="s">Ending soonest</option></select>
+<select id="car" aria-label="Carat"><option value="">All carats</option><option>9ct</option><option>14ct</option><option>18ct</option><option>22ct</option></select>
+<span class="count" id="count"></span></div></div>
+<main id="g"><div class="empty">Loading lots…</div></main>
+<button id="more" hidden>Show more</button>
+<p class="note" id="note">"Estimate below scrap" uses the auctioneer's top estimate, so the profit shown is the profit if it sells at the top of its estimate. "Bidding below scrap" uses the current or starting bid, which will usually rise before the end. "Max bid" is the most you can bid and still break even on scrap value. Weights with stones are gross, so stone-set pieces are valued at 60% of their weight in gold. Always check the lot page and the hallmark before bidding.</p>
+<script>
+const $=id=>document.getElementById(id);
+const PUR={'9ct':.375,'14ct':.585,'18ct':.75,'22ct':.916};
+const ST=/\b(stone|stones|pearls?|amethyst|diamonds?|garnets?|gem|gems|gemstone|beads?|sapphires?|rub(y|ies)|emeralds?|opals?|topaz|cz|zirconia|paste|crystals?|jade|coral|turquoise|onyx|agate|quartz|peridot|aquamarine|citrine|cameo|enamel|marcasite|set with|stone[- ]set|cabochon|tanzanite|tourmaline|moonstone|spinel|lapis|amber|shell)\b/i;
+const WATCH=/\b(watch|wristwatch|movement|pocket watch|wrist watch)\b/i;
+const MIX=/\b(together with|job lot|collection of|assorted|various|mixed|quantity of|selection of|plus a|along with|\d+\s?x\s)\b/i;
+const UNT=/untested|yellow metal|unmarked|tests? as|not hallmarked/i;
+let D=[],gold=null,goldSrc='',mode='est',shown=60;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const gbp=n=>'£'+Math.round(n).toLocaleString('en-GB');
+const money=s=>[...String(s||'').matchAll(/£\s?([\d,]+(?:\.\d+)?)/g)].map(m=>parseFloat(m[1].replace(/,/g,'')));
+const today=new Date().toISOString().slice(0,10);
+function carat(d){if(d.carat&&PUR[d.carat])return d.carat;const m=d.desc.match(/\b(9|14|18|22)\s?(ct|k|kt|carat)\b/i);if(m)return m[1]+'ct';if(/\b375\b/.test(d.desc))return '9ct';if(/\b585\b/.test(d.desc))return '14ct';if(/\b750\b/.test(d.desc))return '18ct';if(/\b916\b/.test(d.desc))return '22ct';return null}
+function norm(x,src){const c=carat(x);const fl=[];
+ if(!c)fl.push('Carat not stated, valued as 9ct');if(UNT.test(x.desc))fl.push('Untested / unmarked');
+ const stone=ST.test(x.desc),mixed=MIX.test(x.desc);if(stone)fl.push('Stone-set: gross weight');if(mixed)fl.push('Mixed lot: check weight');
+ const e=money(x.est),b=money(x.bid);const cur=/current/i.test(x.bid||'');
+ return {...x,src,c:c||'9ct',stone,mixed,fl,ehi:e.length?Math.max(...e):null,elo:e.length?Math.min(...e):null,bidv:b.length?b[0]:null,cur}}
+function calc(d){const fee=1+(+$('fee').value||0)/100,pay=(+$('pay').value||0)/100;const gw=d.w*(d.stone?.6:1);
+ const melt=gw*PUR[d.c]*gold,scrap=melt*pay,maxbid=scrap/fee;
+ const price=mode==='est'?d.ehi:d.bidv;if(price==null)return null;const allin=price*fee;
+ return {melt,scrap,maxbid,price,allin,profit:scrap-allin,pct:(scrap-allin)/allin}}
+function list(){const minp=+$('minp').value||0,c=$('car').value,st=$('stones').checked,mx=$('mixed').checked;const out={est:[],bid:[]};
+ const keep=mode;for(const m of ['est','bid']){mode=m;for(const d of D){if((!st&&d.stone)||(!mx&&d.mixed)||(c&&d.c!==c))continue;const k=calc(d);if(k&&k.profit>=minp)out[m].push([d,k])}}mode=keep;
+ $('n-est').textContent=out.est.length;$('n-bid').textContent=out.bid.length;
+ const L=out[mode],s=$('sort').value;L.sort((a,b)=>s==='p'?b[1].profit-a[1].profit:s==='r'?b[1].pct-a[1].pct:(a[0].sd||'9').localeCompare(b[0].sd||'9')||b[1].profit-a[1].profit);return L}
+function card([d,k]){const lbl=mode==='est'?'Top estimate':(d.cur?'Current bid':'Starting bid');
+ return `<a class="card" href="${esc(d.url)}" target="_blank" rel="noopener"><div class="ph"><img loading="lazy" src="${esc(d.img)}" data-big="${esc(d.big)}" alt="${esc(d.desc.slice(0,80))}" onerror="this.onerror=null;if(this.dataset.big)this.src=this.dataset.big"><span class="pf">+${gbp(k.profit)}</span><span class="ct">${esc(d.c)} · ${d.w}g</span></div>
+<div class="bd"><p class="desc">${esc(d.desc)}</p>
+<div class="nums"><span>Scrap value (${esc(d.c)}, ${d.w}g)</span><span>${gbp(k.scrap)}</span><span>${lbl} + fees</span><span>${gbp(k.price)} → ${gbp(k.allin)}</span><span>Max bid to break even</span><span class="hi">${gbp(k.maxbid)}</span>${mode==='est'&&d.bidv!=null?`<span>${d.cur?'Current':'Starting'} bid</span><span>${gbp(d.bidv)}</span>`:''}</div>
+${d.fl.length?`<div class="fl">${d.fl.map(f=>`<span>${esc(f)}</span>`).join('')}</div>`:''}
+<div class="meta"><b>${esc(d.house)}</b> · ${esc(d.lot)}<br>${esc(d.when)}</div><span class="open">Open lot on Easy Live →</span></div></a>`}
+function draw(keep){if(!gold)return;if(!keep)shown=60;const L=list();$('count').textContent=L.length+' lots';
+ $('g').innerHTML=L.length?L.slice(0,shown).map(card).join(''):'<div class="empty">No lots match right now. Try a lower minimum profit or include stone-set pieces.</div>';
+ const m=$('more');m.hidden=L.length<=shown;m.textContent='Show more ('+(L.length-shown)+' left)'}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+['sort','car','fee','pay','minp','stones','mixed'].forEach(id=>$(id).addEventListener('input',()=>{localStorage.setItem('up_'+id,$(id).type==='checkbox'?$(id).checked:$(id).value);draw()}));
+['fee','pay','minp','stones','mixed'].forEach(id=>{const v=localStorage.getItem('up_'+id);if(v!=null){if($(id).type==='checkbox')$(id).checked=v==='true';else $(id).value=v}});
+$('more').onclick=()=>{shown+=60;draw(true)};
+async function getGold(){try{const r=await fetch('https://api.gold-api.com/price/XAU/GBP',{cache:'no-store'});const j=await r.json();if(j.price>0){goldSrc='live';return {g:j.price/31.1035,t:j.updatedAt}}}catch(e){}
+ try{const r=await fetch('data/gold.json',{cache:'no-store'});const j=await r.json();goldSrc='this morning';return {g:j.gbp_per_g,t:j.updated}}catch(e){}return null}
+(async()=>{const [gp,a,b]=await Promise.all([getGold(),fetch('data/lots.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>[]),fetch('data/jewellery.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>[])]);
+ if(!gp){$('gp').textContent='Gold price unavailable, try again shortly';$('g').innerHTML='<div class="empty">Could not load the gold price.</div>';return}
+ gold=gp.g;$('gp').innerHTML='Gold '+gbp(gold*31.1035)+'/oz · 9ct '+'£'+(gold*.375).toFixed(2)+'/g <small>('+goldSrc+')</small>';
+ const J=Array.isArray(b)?b:(b.lots||[]);
+ D=[...a.map(x=>norm(x,'chain')),...J.map(x=>norm(x,'jew'))].filter(d=>d.w>0&&!WATCH.test(d.desc)&&(!d.sd||d.sd>=today));
+ const seen=new Set();D=D.filter(d=>{const k=d.url;if(seen.has(k))return false;seen.add(k);return true});draw()})();
+</script></body></html>
