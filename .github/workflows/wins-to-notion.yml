@@ -1,0 +1,43 @@
+name: Log wins to Notion
+
+on:
+  schedule:
+    - cron: "30 7 * * *"    # every morning
+    - cron: "30 19 * * *"   # and every evening, so same-day wins appear quickly
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wins
+  cancel-in-progress: false
+
+jobs:
+  wins:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Log new Easy Live wins into Notion STOCK
+        env:
+          ELA_EMAIL: ${{ secrets.ELA_EMAIL }}
+          ELA_PASSWORD: ${{ secrets.ELA_PASSWORD }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          TZ: Europe/London
+        run: python wins.py
+      - name: Save which lots are logged
+        if: always()
+        run: |
+          git config user.name "hoh-bot"
+          git config user.email "hoh-bot@users.noreply.github.com"
+          git add data/won_logged.json
+          git commit -m "Logged wins $(date -u +%F)" || echo "No changes"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep 10; done

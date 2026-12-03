@@ -55,3 +55,12 @@ Lot fields: `id`, `cat`, `w` (grams), `desc`, `url`, `img`, `big`, `house`, `sal
   It is collected by hand while signed in to eBay (Terapeak / sold listings) and committed. Editing it redeploys the site.
   Format: `{"updated": ISO, "source": text, "period": text, "rows": {"type|carat": {"q": query, "sold": int, "avg": float}}}`.
 - Run only one scan by hand: Actions → Daily refresh → Run workflow → choose `chains` or `jewellery`.
+
+## Wins → Notion STOCK
+
+`wins.py` (workflow "Log wins to Notion", runs 7:30am and 7:30pm) signs in to Easy Live Auction,
+reads My Won Lots, and adds every new win as a page under HoH → Database → STOCK, numbered
+after the last #A number, with title, purity, weight, length, hammer, cost/retail lines, auction
+house, lot link, photos, an Invoice line and SOLD FOR / TRACKING. `data/won_logged.json` stops
+duplicates. Needs repo secrets `ELA_EMAIL`, `ELA_PASSWORD`, `NOTION_TOKEN` (a Notion internal
+integration connected to the STOCK page).
