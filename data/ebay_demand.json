@@ -1,0 +1,632 @@
+{
+"updated": "2026-12-03T15:40:00",
+"source": "eBay UK Terapeak (sold items, solid gold only: silver/plated/filled excluded)",
+"period": "in the last 12 months",
+"rows": {
+"w_solitaire|9ct": {
+"q": "9ct gold diamond solitaire ring",
+"sold": 1775,
+"avg": 190.87
+},
+"w_solitaire|14ct": {
+"q": "14ct gold diamond solitaire ring",
+"sold": 509,
+"avg": 852.59
+},
+"w_solitaire|18ct": {
+"q": "18ct gold diamond solitaire ring",
+"sold": 1398,
+"avg": 595.72
+},
+"w_solitaire|22ct": {
+"q": "22ct gold diamond solitaire ring",
+"sold": 8,
+"avg": 454.82
+},
+"w_solitaire|gold": {
+"q": "9ct gold diamond solitaire ring",
+"sold": 1775,
+"avg": 190.87
+},
+"w_eternity|9ct": {
+"q": "9ct gold eternity ring",
+"sold": 4354,
+"avg": 169.14
+},
+"w_eternity|14ct": {
+"q": "14ct gold eternity ring",
+"sold": 422,
+"avg": 281.95
+},
+"w_eternity|18ct": {
+"q": "18ct gold eternity ring",
+"sold": 1020,
+"avg": 542.74
+},
+"w_eternity|22ct": {
+"q": "22ct gold eternity ring",
+"sold": 3,
+"avg": 464.14
+},
+"w_eternity|gold": {
+"q": "9ct gold eternity ring",
+"sold": 4354,
+"avg": 169.14
+},
+"w_trilogy|9ct": {
+"q": "9ct gold three stone ring",
+"sold": 1032,
+"avg": 177.21
+},
+"w_trilogy|14ct": {
+"q": "14ct gold three stone ring",
+"sold": 77,
+"avg": 642.29
+},
+"w_trilogy|18ct": {
+"q": "18ct gold three stone ring",
+"sold": 476,
+"avg": 529.76
+},
+"w_trilogy|22ct": {
+"q": "22ct gold three stone ring",
+"sold": 3,
+"avg": 232.38
+},
+"w_trilogy|gold": {
+"q": "9ct gold three stone ring",
+"sold": 1032,
+"avg": 177.21
+},
+"w_halfhoop|9ct": {
+"q": "9ct gold half hoop ring",
+"sold": 47,
+"avg": 174.65
+},
+"w_halfhoop|14ct": {
+"q": "14ct gold half hoop ring",
+"sold": 1,
+"avg": 660.04
+},
+"w_halfhoop|18ct": {
+"q": "18ct gold half hoop ring",
+"sold": 24,
+"avg": 382.6
+},
+"w_halfhoop|22ct": {
+"q": "22ct gold half hoop ring",
+"sold": 3,
+"avg": 98.37
+},
+"w_halfhoop|gold": {
+"q": "9ct gold half hoop ring",
+"sold": 47,
+"avg": 174.65
+},
+"w_cluster|9ct": {
+"q": "9ct gold cluster ring",
+"sold": 8226,
+"avg": 180.49
+},
+"w_cluster|14ct": {
+"q": "14ct gold cluster ring",
+"sold": 290,
+"avg": 407.96
+},
+"w_cluster|18ct": {
+"q": "18ct gold cluster ring",
+"sold": 1783,
+"avg": 656.12
+},
+"w_cluster|22ct": {
+"q": "22ct gold cluster ring",
+"sold": 18,
+"avg": 452.17
+},
+"w_cluster|gold": {
+"q": "9ct gold cluster ring",
+"sold": 8226,
+"avg": 180.49
+},
+"w_diamond|9ct": {
+"q": "9ct gold ladies diamond ring",
+"sold": 669,
+"avg": 147.34
+},
+"w_diamond|14ct": {
+"q": "14ct gold ladies diamond ring",
+"sold": 24,
+"avg": 259.54
+},
+"w_diamond|18ct": {
+"q": "18ct gold ladies diamond ring",
+"sold": 178,
+"avg": 451.49
+},
+"w_diamond|22ct": {
+"q": "22ct gold ladies diamond ring",
+"sold": 2,
+"avg": 317.29
+},
+"w_diamond|gold": {
+"q": "9ct gold ladies diamond ring",
+"sold": 669,
+"avg": 147.34
+},
+"w_gem|9ct": {
+"q": "9ct gold gemstone ring",
+"sold": 18884,
+"avg": 161.27
+},
+"w_gem|14ct": {
+"q": "14ct gold gemstone ring",
+"sold": 1158,
+"avg": 282.09
+},
+"w_gem|18ct": {
+"q": "18ct gold gemstone ring",
+"sold": 2667,
+"avg": 465.49
+},
+"w_gem|22ct": {
+"q": "22ct gold gemstone ring",
+"sold": 38,
+"avg": 384.76
+},
+"w_gem|gold": {
+"q": "9ct gold gemstone ring",
+"sold": 18884,
+"avg": 161.27
+},
+"w_band|9ct": {
+"q": "9ct gold ladies wedding band",
+"sold": 433,
+"avg": 195.84
+},
+"w_band|14ct": {
+"q": "14ct gold ladies wedding band",
+"sold": 1,
+"avg": 99.95
+},
+"w_band|18ct": {
+"q": "18ct gold ladies wedding band",
+"sold": 26,
+"avg": 388.06
+},
+"w_band|22ct": {
+"q": "22ct gold ladies wedding band",
+"sold": 20,
+"avg": 374.14
+},
+"w_band|gold": {
+"q": "9ct gold ladies wedding band",
+"sold": 433,
+"avg": 195.84
+},
+"w_signet|9ct": {
+"q": "9ct gold ladies signet ring",
+"sold": 147,
+"avg": 147.03
+},
+"w_signet|14ct": {
+"q": "14ct gold ladies signet ring",
+"sold": 3,
+"avg": 281.23
+},
+"w_signet|18ct": {
+"q": "18ct gold ladies signet ring",
+"sold": 6,
+"avg": 496.53
+},
+"w_signet|22ct": {
+"q": "22ct gold ladies signet ring",
+"sold": 0,
+"avg": null
+},
+"w_signet|gold": {
+"q": "9ct gold ladies signet ring",
+"sold": 147,
+"avg": 147.03
+},
+"w_plain|9ct": {
+"q": "9ct gold ladies ring",
+"sold": 129,
+"avg": 140.95
+},
+"w_plain|14ct": {
+"q": "14ct gold ladies ring",
+"sold": 9,
+"avg": 219.81
+},
+"w_plain|18ct": {
+"q": "18ct gold ladies ring",
+"sold": 4,
+"avg": 217.02
+},
+"w_plain|22ct": {
+"q": "22ct gold ladies ring",
+"sold": 0,
+"avg": null
+},
+"w_plain|gold": {
+"q": "9ct gold ladies ring",
+"sold": 129,
+"avg": 140.95
+},
+"m_signet|9ct": {
+"q": "9ct gold mens signet ring",
+"sold": 1319,
+"avg": 292.61
+},
+"m_signet|14ct": {
+"q": "14ct gold mens signet ring",
+"sold": 19,
+"avg": 467.76
+},
+"m_signet|18ct": {
+"q": "18ct gold mens signet ring",
+"sold": 49,
+"avg": 686.35
+},
+"m_signet|22ct": {
+"q": "22ct gold mens signet ring",
+"sold": 7,
+"avg": 774.87
+},
+"m_signet|gold": {
+"q": "9ct gold mens signet ring",
+"sold": 1319,
+"avg": 292.61
+},
+"m_sovereign|9ct": {
+"q": "9ct gold sovereign ring",
+"sold": 892,
+"avg": 494.65
+},
+"m_sovereign|14ct": {
+"q": "14ct gold sovereign ring",
+"sold": 2,
+"avg": 1610.17
+},
+"m_sovereign|18ct": {
+"q": "18ct gold sovereign ring",
+"sold": 3,
+"avg": 1315.37
+},
+"m_sovereign|22ct": {
+"q": "22ct gold sovereign ring",
+"sold": 184,
+"avg": 967.02
+},
+"m_sovereign|gold": {
+"q": "9ct gold sovereign ring",
+"sold": 892,
+"avg": 494.65
+},
+"m_gypsy|9ct": {
+"q": "9ct gold mens gypsy ring",
+"sold": 70,
+"avg": 303.76
+},
+"m_gypsy|14ct": {
+"q": "14ct gold mens gypsy ring",
+"sold": 0,
+"avg": null
+},
+"m_gypsy|18ct": {
+"q": "18ct gold mens gypsy ring",
+"sold": 5,
+"avg": 1376.43
+},
+"m_gypsy|22ct": {
+"q": "22ct gold mens gypsy ring",
+"sold": 0,
+"avg": null
+},
+"m_gypsy|gold": {
+"q": "9ct gold mens gypsy ring",
+"sold": 70,
+"avg": 303.76
+},
+"m_diamond|9ct": {
+"q": "9ct gold mens diamond ring",
+"sold": 405,
+"avg": 335.07
+},
+"m_diamond|14ct": {
+"q": "14ct gold mens diamond ring",
+"sold": 22,
+"avg": 921.02
+},
+"m_diamond|18ct": {
+"q": "18ct gold mens diamond ring",
+"sold": 39,
+"avg": 981.34
+},
+"m_diamond|22ct": {
+"q": "22ct gold mens diamond ring",
+"sold": 1,
+"avg": 695.34
+},
+"m_diamond|gold": {
+"q": "9ct gold mens diamond ring",
+"sold": 405,
+"avg": 335.07
+},
+"m_band|9ct": {
+"q": "9ct gold mens wedding band",
+"sold": 396,
+"avg": 336.95
+},
+"m_band|14ct": {
+"q": "14ct gold mens wedding band",
+"sold": 4,
+"avg": 719.67
+},
+"m_band|18ct": {
+"q": "18ct gold mens wedding band",
+"sold": 40,
+"avg": 508.24
+},
+"m_band|22ct": {
+"q": "22ct gold mens wedding band",
+"sold": 15,
+"avg": 551.01
+},
+"m_band|gold": {
+"q": "9ct gold mens wedding band",
+"sold": 396,
+"avg": 336.95
+},
+"m_nugget|9ct": {
+"q": "9ct gold nugget ring",
+"sold": 22,
+"avg": 406.83
+},
+"m_nugget|14ct": {
+"q": "14ct gold nugget ring",
+"sold": 2,
+"avg": 473.61
+},
+"m_nugget|18ct": {
+"q": "18ct gold nugget ring",
+"sold": 2,
+"avg": 1449.78
+},
+"m_nugget|22ct": {
+"q": "22ct gold nugget ring",
+"sold": 3,
+"avg": 131.1
+},
+"m_nugget|gold": {
+"q": "9ct gold nugget ring",
+"sold": 22,
+"avg": 406.83
+},
+"m_plain|9ct": {
+"q": "9ct gold mens ring",
+"sold": 138,
+"avg": 394.56
+},
+"m_plain|14ct": {
+"q": "14ct gold mens ring",
+"sold": 3,
+"avg": 777.1
+},
+"m_plain|18ct": {
+"q": "18ct gold mens ring",
+"sold": 22,
+"avg": 105.7
+},
+"m_plain|22ct": {
+"q": "22ct gold mens ring",
+"sold": 1,
+"avg": 671.48
+},
+"m_plain|gold": {
+"q": "9ct gold mens ring",
+"sold": 138,
+"avg": 394.56
+},
+"e_hoop|9ct": {
+"q": "9ct gold hoop earrings",
+"sold": 12658,
+"avg": 74.45
+},
+"e_hoop|14ct": {
+"q": "14ct gold hoop earrings",
+"sold": 437,
+"avg": 126.94
+},
+"e_hoop|18ct": {
+"q": "18ct gold hoop earrings",
+"sold": 762,
+"avg": 262.52
+},
+"e_hoop|22ct": {
+"q": "22ct gold hoop earrings",
+"sold": 47,
+"avg": 351.75
+},
+"e_hoop|gold": {
+"q": "9ct gold hoop earrings",
+"sold": 12658,
+"avg": 74.45
+},
+"e_creole|9ct": {
+"q": "9ct gold creole earrings",
+"sold": 2486,
+"avg": 85.88
+},
+"e_creole|14ct": {
+"q": "14ct gold creole earrings",
+"sold": 36,
+"avg": 81.78
+},
+"e_creole|18ct": {
+"q": "18ct gold creole earrings",
+"sold": 143,
+"avg": 29.51
+},
+"e_creole|22ct": {
+"q": "22ct gold creole earrings",
+"sold": 2,
+"avg": 386.93
+},
+"e_creole|gold": {
+"q": "9ct gold creole earrings",
+"sold": 2486,
+"avg": 85.88
+},
+"e_huggie|9ct": {
+"q": "9ct gold huggie earrings",
+"sold": 1274,
+"avg": 77.93
+},
+"e_huggie|14ct": {
+"q": "14ct gold huggie earrings",
+"sold": 116,
+"avg": 174.93
+},
+"e_huggie|18ct": {
+"q": "18ct gold huggie earrings",
+"sold": 317,
+"avg": 138.75
+},
+"e_huggie|22ct": {
+"q": "22ct gold huggie earrings",
+"sold": 11,
+"avg": 333.68
+},
+"e_huggie|gold": {
+"q": "9ct gold huggie earrings",
+"sold": 1274,
+"avg": 77.93
+},
+"e_dstud|9ct": {
+"q": "9ct gold diamond stud earrings",
+"sold": 3750,
+"avg": 104
+},
+"e_dstud|14ct": {
+"q": "14ct gold diamond stud earrings",
+"sold": 386,
+"avg": 500.79
+},
+"e_dstud|18ct": {
+"q": "18ct gold diamond stud earrings",
+"sold": 770,
+"avg": 523.08
+},
+"e_dstud|22ct": {
+"q": "22ct gold diamond stud earrings",
+"sold": 11,
+"avg": 356.39
+},
+"e_dstud|gold": {
+"q": "9ct gold diamond stud earrings",
+"sold": 3750,
+"avg": 104
+},
+"e_stud|9ct": {
+"q": "9ct gold stud earrings",
+"sold": 19249,
+"avg": 61.32
+},
+"e_stud|14ct": {
+"q": "14ct gold stud earrings",
+"sold": 1028,
+"avg": 244.55
+},
+"e_stud|18ct": {
+"q": "18ct gold stud earrings",
+"sold": 1535,
+"avg": 364.84
+},
+"e_stud|22ct": {
+"q": "22ct gold stud earrings",
+"sold": 112,
+"avg": 173.74
+},
+"e_stud|gold": {
+"q": "9ct gold stud earrings",
+"sold": 19249,
+"avg": 61.32
+},
+"e_drop|9ct": {
+"q": "9ct gold drop earrings",
+"sold": 8233,
+"avg": 89.67
+},
+"e_drop|14ct": {
+"q": "14ct gold drop earrings",
+"sold": 697,
+"avg": 120.32
+},
+"e_drop|18ct": {
+"q": "18ct gold drop earrings",
+"sold": 703,
+"avg": 507.28
+},
+"e_drop|22ct": {
+"q": "22ct gold drop earrings",
+"sold": 25,
+"avg": 598.89
+},
+"e_drop|gold": {
+"q": "9ct gold drop earrings",
+"sold": 8233,
+"avg": 89.67
+},
+"e_cluster|9ct": {
+"q": "9ct gold cluster earrings",
+"sold": 1005,
+"avg": 144.75
+},
+"e_cluster|14ct": {
+"q": "14ct gold cluster earrings",
+"sold": 71,
+"avg": 221.52
+},
+"e_cluster|18ct": {
+"q": "18ct gold cluster earrings",
+"sold": 172,
+"avg": 581.57
+},
+"e_cluster|22ct": {
+"q": "22ct gold cluster earrings",
+"sold": 6,
+"avg": 462.68
+},
+"e_cluster|gold": {
+"q": "9ct gold cluster earrings",
+"sold": 1005,
+"avg": 144.75
+},
+"e_other|9ct": {
+"q": "9ct gold earrings",
+"sold": 3731,
+"avg": 91.01
+},
+"e_other|14ct": {
+"q": "14ct gold earrings",
+"sold": 167,
+"avg": 175.54
+},
+"e_other|18ct": {
+"q": "18ct gold earrings",
+"sold": 220,
+"avg": 351.57
+},
+"e_other|22ct": {
+"q": "22ct gold earrings",
+"sold": 21,
+"avg": 853.3
+},
+"e_other|gold": {
+"q": "9ct gold earrings",
+"sold": 3731,
+"avg": 91.01
+}
+}
+}
