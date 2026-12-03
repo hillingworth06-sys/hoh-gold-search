@@ -3,10 +3,16 @@ name: Daily refresh
 on:
   schedule:
     - cron: "0 6 * * *"   # 06:00 UTC every day (6am UK in winter, 7am in summer)
-  workflow_dispatch: {}    # lets you run it by hand from the Actions tab
+  workflow_dispatch:       # lets you run it by hand from the Actions tab
+    inputs:
+      only:
+        description: "Which scan to run"
+        type: choice
+        options: [both, chains, jewellery]
+        default: both
   push:
     branches: [main]
-    paths: ["site/**"]     # redeploy the page straight away when the page is edited
+    paths: ["site/**", "data/ebay_demand.json"]   # redeploy straight away when the page or eBay table is edited
 
 permissions:
   contents: write
@@ -19,7 +25,7 @@ concurrency:
 
 jobs:
   refresh:
-    if: github.event_name != 'push'
+    if: github.event_name != 'push' && (github.event_name == 'schedule' || inputs.only != 'jewellery')
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
@@ -42,11 +48,37 @@ jobs:
           git config user.email "hoh-bot@users.noreply.github.com"
           git add data
           git commit -m "Daily refresh $(date -u +%F)" || echo "No changes"
-          git pull --rebase && git push
+          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep 10; done
+
+  jewellery:
+    if: github.event_name != 'push' && (github.event_name == 'schedule' || inputs.only != 'chains')
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Run rings & earrings search
+        env:
+          MAX_HOURS: "5"
+          TZ: Europe/London
+        run: python jscanner.py
+      - name: Save results
+        run: |
+          git config user.name "hoh-bot"
+          git config user.email "hoh-bot@users.noreply.github.com"
+          git add data
+          git commit -m "Rings & earrings refresh $(date -u +%F)" || echo "No changes"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep 10; done
 
   deploy:
-    needs: [refresh]
-    if: always() && (needs.refresh.result == 'success' || needs.refresh.result == 'skipped')
+    needs: [refresh, jewellery]
+    if: always() && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -59,6 +91,7 @@ jobs:
         run: |
           mkdir -p site/data
           cp data/lots.json data/meta.json site/data/
+          for f in jewellery.json jmeta.json ebay_demand.json; do [ -f data/$f ] && cp data/$f site/data/ || true; done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

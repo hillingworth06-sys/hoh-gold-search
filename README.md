@@ -35,3 +35,23 @@ Lot fields: `id`, `cat`, `w` (grams), `desc`, `url`, `img`, `big`, `house`, `sal
 - **Time limit:** `MAX_HOURS` (default 5) stops fetching early so the run always saves within GitHub's 6-hour job limit.
 - **Ended lots:** a finished lot's page has no `atc_date_end`. In that case the lot is removed when its `sd` is before today.
 - **Committing:** commit straight to `main`.
+
+## Rings & Earrings section (gold only, ranked by eBay demand)
+
+- Page: `site/jewellery.html` (linked from the top of `index.html`).
+- Daily scan: `jscanner.py` (runs as the `jewellery` job in the same workflow, in parallel with the chains scan).
+  - Search terms are in `TERMS` at the top of `jscanner.py`.
+  - Writes `data/jewellery.json`, `data/jmeta.json`, and a cache `data/jdetails.json`.
+  - Ended lots are removed using the sale date (`sd` earlier than today).
+- Matching / classification: `jewel.py`
+  - `classify(desc)` decides gold only (no plated, silver, yellow metal, mixed or multi-item lots) and returns
+    `kind` (ring/earrings), `gender` (men/women for rings), `gsure` (False = gender guessed from size/weight/type),
+    `type` (keys in `TYPES`), `carat` (9ct/14ct/18ct/22ct/gold).
+  - Men's vs women's: words like gents/ladies first; then sovereign/gypsy/nugget = men; then ring size (S+ = men, P or smaller = women);
+    signet = men; plain 9g+ = men; wide (6mm+) band = men; otherwise women.
+- eBay ranking: `data/ebay_demand.json` holds sold counts per `type|carat` (e.g. `m_signet|9ct`).
+  The page ranks each tab by `sold` (highest = #1), ties ordered by soonest to sell.
+  eBay hides sold data behind sign-in and blocks bots, so this table is NOT updated by the daily job.
+  It is collected by hand while signed in to eBay (Terapeak / sold listings) and committed. Editing it redeploys the site.
+  Format: `{"updated": ISO, "source": text, "period": text, "rows": {"type|carat": {"q": query, "sold": int, "avg": float}}}`.
+- Run only one scan by hand: Actions → Daily refresh → Run workflow → choose `chains` or `jewellery`.
