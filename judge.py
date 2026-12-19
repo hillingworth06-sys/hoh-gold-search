@@ -6,7 +6,7 @@ NINE = re.compile(r'9\s?ct|9\s?k\b|9\s?carat|nine carat|\b375\b|yellow metal|tes
 CHAIN = re.compile(r'chain|necklace|necklet|\balbert\b|\bcollar\b|guard|longuard|\bcurb\b|belcher|figaro|byzantine|rope twist|\brope\b|fetter|cuban|mariner|bismark|bismarck|prince of wales|t-bar|tbar', re.I)
 BRACE = re.compile(r'bracelet|\bbangle\b', re.I)
 CHARM = re.compile(r'\bcharms?\b|sovereign|\bcoins?\b|krugerrand|ingot', re.I)
-HIGHER = re.compile(r'\b(?:10|14|15|18|20|21|22|24)\s?(?:ct|k|kt|carat)\b|\b(?:750|585|916|999|417)\b|eighteen carat|fourteen carat|twenty two|marked [\x27"]?(?:22|18|14)\b', re.I)
+HIGHER = re.compile(r'\b(?:10|14|15|18|20|21|22|24)(?:\.\d)?\s?(?:ct|k|kt|carat)\b|\b(?:750|585|916|999|417)\b|eighteen carat|fourteen carat|twenty two|marked [\x27"]?(?:22|18|14)\b', re.I)
 FAKE = re.compile(r'plated|rolled gold|gold[- ]?tone|\bgilt\b|gold[- ]colou?red|gold[- ]filled|\brgp\b|vermeil|costume|gold effect|pinchbeck|base metal|white metal|\bcore\b', re.I)
 OTHER = re.compile(r'\bpearls?\b|\bbeads?\b|beaded|\bamber\b|\bglass\b|\bcoral\b|cameo|\bjade\b|turquoise|\bagate\b|\bhardstone|lapis|(?:gem|stone)s?[- ]set|riviere|cabochon|multi-gem|jewellery set|\bsuite\b|parure|earrings?|brooch', re.I)
 WATCH = re.compile(r'wrist ?watch|\bwatch\b(?! ?(?:chain|guard|or muff|conversion))|rolex|omega|tudor|\bseiko\b|longines|\btissot\b|cartier', re.I)
@@ -45,7 +45,11 @@ def candidate(snippet):
 def judge(desc):
     """Return (cat, weight, note) or None."""
     t = clean(desc)
-    if not t or not NINE.search(t):
+    if not t:
+        return None
+    nine = bool(NINE.search(t))
+    # Plain "gold chain 55g" with no carat given: keep it, flagged, unless a higher carat is named
+    if not nine and not (re.search(r'\bgold\b', t, re.I) and not HIGHER.search(t)):
         return None
     if FAKE.search(t) or OTHER.search(t):
         return None
@@ -99,5 +103,8 @@ def judge(desc):
     if len(ws) > 1 or COMBINED.search(t):
         note = 'Check listing: weight may be combined for more than one item.'
     if not re.search(r'9\s?ct|9\s?k\b|9\s?carat|nine carat|\b375\b', t, re.I):
-        note = (note + ' ' if note else '') + 'Described as yellow metal (unmarked/tested), not hallmarked 9ct.'
+        if re.search(r'yellow metal|tests? as 9|assessed as 9', t, re.I):
+            note = (note + ' ' if note else '') + 'Described as yellow metal (unmarked/tested), not hallmarked 9ct.'
+        else:
+            note = (note + ' ' if note else '') + 'Carat not stated in the description. Check before bidding.'
     return cat, w, note
